@@ -1,0 +1,52 @@
+---
+const REPO_URL = "https://github.com/Kharisdestianmaulana-hub/Sonora";
+const RELEASE_URL = `${REPO_URL}/releases`;
+const CHANGELOG_URL = `${REPO_URL}/blob/main/CHANGELOG.md`;
+const ISSUES_URL = `${REPO_URL}/issues`;
+---
+
+<footer class="border-t border-[var(--m3-outline)]/50 bg-[var(--m3-surface-container)]/70 pt-12 pb-24 md:py-12">
+  <div class="mx-auto max-w-6xl px-4 space-y-8">
+    <!-- Top Row: 2 Columns (Brand left, Pill Links right) -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <img src="/images/logo.png" alt="Sonora Logo" class="h-9 w-9 rounded-full" />
+        <div>
+          <div class="font-display text-lg font-bold">Sonora</div>
+          <p class="text-xs text-[var(--m3-text-muted)]" data-i18n="footer.tagline">
+            Lightweight Material You music player for Android.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 text-xs font-semibold">
+        <a href="/download" class="rounded-full bg-[var(--m3-surface-high)] px-3.5 py-1.5 hover:text-[var(--m3-primary)] transition-colors" data-i18n="nav.download">Download</a>
+        <a href="/guides" class="rounded-full bg-[var(--m3-surface-high)] px-3.5 py-1.5 hover:text-[var(--m3-primary)] transition-colors" data-i18n="nav.guides">Guides</a>
+        <a href="/developers" class="rounded-full bg-[var(--m3-surface-high)] px-3.5 py-1.5 hover:text-[var(--m3-primary)] transition-colors" data-i18n="nav.developers">Developers</a>
+        <a href="/#faq" class="rounded-full bg-[var(--m3-surface-high)] px-3.5 py-1.5 hover:text-[var(--m3-primary)] transition-colors" data-i18n="nav.faq">FAQ</a>
+        <a href={RELEASE_URL} target="_blank" rel="noopener noreferrer" class="rounded-full bg-[var(--m3-surface-high)] px-3.5 py-1.5 hover:text-[var(--m3-primary)] transition-colors">
+          <span data-i18n="footer.links.releases">Releases</span> ↗
+        </a>
+        <a href={CHANGELOG_URL} target="_blank" rel="noopener noreferrer" class="rounded-full bg-[var(--m3-surface-high)] px-3.5 py-1.5 hover:text-[var(--m3-primary)] transition-colors">
+          <span data-i18n="footer.links.changelog">Changelog</span> ↗
+        </a>
+        <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer" class="rounded-full bg-[var(--m3-surface-high)] px-3.5 py-1.5 hover:text-[var(--m3-primary)] transition-colors">
+          <span data-i18n="footer.links.issues">Issues</span> ↗
+        </a>
+        <a href={REPO_URL} target="_blank" rel="noopener noreferrer" class="rounded-full bg-[var(--m3-surface-high)] px-3.5 py-1.5 hover:text-[var(--m3-primary)] transition-colors">
+          <span data-i18n="footer.links.source">Source</span> ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Row: 2 Columns -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-t border-[var(--m3-outline)]/40 pt-6 text-xs text-[var(--m3-text-muted)]/80">
+      <p class="max-w-2xl" data-i18n="footer.disclaimer">
+        Sonora is an independent open-source project and is not affiliated with Google LLC, YouTube Music, or Spotify AB.
+      </p>
+      <p class="font-semibold text-[var(--m3-text-muted)] shrink-0" data-i18n="footer.license">
+        GPLv3 Open Source • Built for Android 8.0+
+      </p>
+    </div>
+  </div>
+</footer>

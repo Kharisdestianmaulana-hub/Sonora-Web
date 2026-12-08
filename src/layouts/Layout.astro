@@ -1,0 +1,164 @@
+---
+import "../styles/global.css";
+import { translations } from "../data/i18n";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Sonora — Lightweight Material You Music Player for Android",
+  description = "A lightweight, ad-free Android music app built for everyday listening. Play songs smoothly, follow live lyrics over music videos, discover tracks with Vibes, and save music offline.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="lavender">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/images/logo.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="antialiased selection:bg-[var(--m3-primary)] selection:text-[var(--m3-on-primary)]">
+    <slot />
+
+    <script is:inline define:vars={{ translations }}>
+      (() => {
+        const root = document.documentElement;
+
+        // 1. Single-Button Cycle Material You Theme Switcher
+        const themes = ["lavender", "coral", "mint", "gold"];
+        let currentTheme = localStorage.getItem("sonora_theme") || "lavender";
+        if (!themes.includes(currentTheme)) currentTheme = "lavender";
+
+        const applyTheme = (theme) => {
+          currentTheme = theme;
+          root.setAttribute("data-theme", theme);
+          localStorage.setItem("sonora_theme", theme);
+        };
+        applyTheme(currentTheme);
+
+        const cycleBtn = document.getElementById("theme-cycle-btn");
+        if (cycleBtn) {
+          cycleBtn.addEventListener("click", () => {
+            const nextIdx = (themes.indexOf(currentTheme) + 1) % themes.length;
+            applyTheme(themes[nextIdx]);
+          });
+        }
+
+        // 2. App Mega Menu
+        const dropBtn = document.getElementById("app-dropdown-btn");
+        const dropMenu = document.getElementById("app-dropdown-menu");
+        const dropWrap = document.getElementById("app-dropdown-wrap");
+        if (dropBtn && dropMenu && dropWrap) {
+          dropBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            dropMenu.classList.toggle("hidden");
+          });
+          document.addEventListener("click", (e) => {
+            if (!dropWrap.contains(e.target)) {
+              dropMenu.classList.add("hidden");
+            }
+          });
+          dropMenu.querySelectorAll("a").forEach((a) => {
+            a.addEventListener("click", () => dropMenu.classList.add("hidden"));
+          });
+        }
+
+        // 2b. Dismiss Release Banner (and restore bottom rounded corners on main-nav)
+        const closeBannerBtn = document.getElementById("close-banner-btn");
+        const releaseBanner = document.getElementById("release-banner");
+        const mainNav = document.getElementById("main-nav");
+        const hideBanner = () => {
+          if (releaseBanner) releaseBanner.classList.add("hidden");
+          if (mainNav) {
+            mainNav.classList.remove("rounded-b-none");
+            mainNav.classList.add("rounded-b-[1.75rem]");
+          }
+          if (dropMenu) {
+            dropMenu.classList.remove("mt-12");
+            dropMenu.classList.add("mt-3");
+          }
+        };
+        if (closeBannerBtn && releaseBanner) {
+          if (sessionStorage.getItem("sonora_banner_closed") === "1") {
+            hideBanner();
+          }
+          closeBannerBtn.addEventListener("click", () => {
+            hideBanner();
+            sessionStorage.setItem("sonora_banner_closed", "1");
+          });
+        }
+
+        // 3. Bilingual EN / ID Switcher
+        const getNested = (obj, path) => path.split(".").reduce((acc, k) => (acc ? acc[k] : undefined), obj);
+        const langBtn = document.getElementById("lang-toggle");
+        let currentLang = localStorage.getItem("sonora_lang") || "en";
+        let latestTag = sessionStorage.getItem("sonora_latest_tag") || "";
+
+        const updateBannerTag = () => {
+          const bannerCta = document.getElementById("banner-cta-link");
+          if (bannerCta && latestTag) {
+            bannerCta.textContent = currentLang === "id" ? `Unduh ${latestTag} →` : `Download ${latestTag} →`;
+          }
+        };
+
+        const applyLang = (lang) => {
+          currentLang = lang;
+          localStorage.setItem("sonora_lang", lang);
+          root.setAttribute("lang", lang);
+          const dict = translations[lang];
+          document.querySelectorAll("[data-i18n]").forEach((el) => {
+            const val = getNested(dict, el.getAttribute("data-i18n"));
+            if (typeof val === "string") el.textContent = val;
+          });
+          if (langBtn) {
+            langBtn.textContent = lang === "en" ? "EN • ID" : "ID • EN";
+          }
+          updateBannerTag();
+          window.dispatchEvent(new CustomEvent("sonora:langchange", { detail: { lang } }));
+        };
+
+        applyLang(currentLang);
+        if (langBtn) {
+          langBtn.addEventListener("click", () => {
+            applyLang(currentLang === "en" ? "id" : "en");
+          });
+        }
+
+        // Fetch latest release tag for banner (via Cloudflare /api/releases proxy first, fallback to GitHub)
+        if (!latestTag) {
+          fetch("/api/releases")
+            .then((r) => (r.ok ? r.json() : Promise.reject()))
+            .then((list) => (Array.isArray(list) && list[0] ? list[0] : null))
+            .catch(() =>
+              fetch("https://api.github.com/repos/Kharisdestianmaulana-hub/Sonora/releases/latest").then((r) =>
+                r.ok ? r.json() : null
+              )
+            )
+            .then((data) => {
+              if (data && data.tag_name) {
+                latestTag = data.tag_name;
+                sessionStorage.setItem("sonora_latest_tag", latestTag);
+                updateBannerTag();
+              }
+            })
+            .catch(() => {});
+        }
+      })();
+    </script>
+  </body>
+</html>

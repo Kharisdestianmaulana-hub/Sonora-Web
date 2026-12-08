@@ -1,0 +1,292 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import { translations } from "../data/i18n";
+
+const t = translations.en;
+const latest = t.download.versions[0];
+const previous = t.download.versions.slice(1);
+---
+
+<Layout title="Download Sonora — Latest & Previous Releases">
+  <Navbar activePage="download" />
+
+  <main class="mx-auto max-w-6xl px-4 pt-12 pb-20 overflow-x-hidden">
+    <!-- Header -->
+    <div class="max-w-2xl mb-10">
+      <span
+        class="inline-block rounded-full bg-[var(--m3-primary-container)] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[var(--m3-on-primary-container)]"
+        data-i18n="download.eyebrow"
+      >
+        {t.download.eyebrow}
+      </span>
+      <h1 class="mt-4 font-display text-3xl sm:text-5xl font-bold tracking-tight" data-i18n="download.title">
+        {t.download.title}
+      </h1>
+      <p class="mt-3 text-sm sm:text-base leading-relaxed text-[var(--m3-text-muted)]" data-i18n="download.subtitle">
+        {t.download.subtitle}
+      </p>
+    </div>
+
+    <!-- Latest Release Spotlight Card (Solid Primary Container + Expressive Flower) -->
+    <section
+      class="relative overflow-hidden rounded-[2.5rem] rounded-tr-xl bg-[var(--m3-primary-container)] text-[var(--m3-on-primary-container)] p-7 sm:p-10 shadow-2xl mb-14"
+    >
+      <svg
+        viewBox="0 0 200 200"
+        class="animate-slow-spin pointer-events-none absolute -right-16 -bottom-20 h-64 w-64 opacity-20"
+        style="fill: var(--m3-primary);"
+      >
+        <path d="M100,8 C115,8 122,22 135,27 C148,32 162,24 172,35 C182,46 174,60 179,73 C184,86 196,92 196,105 C196,118 184,124 179,137 C174,150 182,164 172,175 C162,186 148,178 135,183 C122,188 115,196 100,196 C85,196 78,188 65,183 C52,178 38,186 28,175 C18,164 26,150 21,137 C16,124 4,118 4,105 C4,92 16,86 21,73 C26,60 18,46 28,35 C38,24 52,32 65,27 C78,22 85,8 100,8 Z" />
+      </svg>
+
+      <div class="relative flex flex-col lg:flex-row lg:items-start justify-between gap-8">
+        <div class="space-y-4 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span
+              class="rounded-full bg-[var(--m3-primary)] px-3.5 py-1 text-xs font-bold text-[var(--m3-on-primary)]"
+              data-i18n="download.latestBadge"
+            >
+              {t.download.latestBadge}
+            </span>
+            <span id="latest-meta" class="font-display text-sm font-bold text-[var(--m3-on-primary-container)]">
+              {latest.version} • {latest.date}
+            </span>
+            <span id="latest-apk-info" class="rounded-full bg-black/25 px-3 py-1 text-xs font-semibold text-[var(--m3-on-primary-container)]">
+              {latest.apk}
+            </span>
+          </div>
+
+          <h2 id="latest-title" class="font-display text-2xl sm:text-3xl font-bold">Sonora {latest.version}</h2>
+
+          <!-- Live GitHub Release Notes container -->
+          <div
+            id="latest-notes"
+            class="space-y-2 text-sm leading-relaxed text-[var(--m3-on-primary-container)]/90"
+            data-i18n="download.versions.0.summary"
+          >
+            {latest.summary}
+          </div>
+        </div>
+
+        <div class="flex flex-wrap lg:flex-col gap-2 shrink-0 lg:pt-2">
+          <a
+            id="latest-download-url"
+            href={latest.url}
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--m3-primary)] px-6 py-3.5 text-sm font-bold text-[var(--m3-on-primary)] shadow-lg hover:scale-[1.02] transition-transform"
+          >
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+            </svg>
+            <span id="latest-btn-label" data-i18n="download.latestBtn">{t.download.latestBtn}</span>
+          </a>
+
+          <a
+            id="latest-tag-url"
+            href={latest.tagUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center rounded-full bg-black/25 px-6 py-3.5 text-sm font-semibold text-[var(--m3-on-primary-container)] hover:bg-black/40 transition-colors"
+            data-i18n="download.githubBtn"
+          >
+            {t.download.githubBtn}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Previous Releases -->
+    <section>
+      <h2 class="font-display text-2xl font-bold mb-6" data-i18n="download.archiveTitle">
+        {t.download.archiveTitle}
+      </h2>
+
+      <div id="previous-releases-list" class="space-y-2.5">
+        {previous.map((ver, idx) => {
+          const origIdx = idx + 1;
+          return (
+            <div
+              class={`flex flex-col md:flex-row md:items-center justify-between gap-5 border border-[var(--m3-outline)]/60 bg-[var(--m3-surface-container)] p-6 ${
+                idx === 0
+                  ? "rounded-t-[1.75rem] rounded-b-lg"
+                  : idx === previous.length - 1
+                  ? "rounded-t-lg rounded-b-[1.75rem]"
+                  : "rounded-lg"
+              }`}
+            >
+              <div class="space-y-2 max-w-2xl">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="font-display text-lg font-bold text-[var(--m3-primary)]">{ver.version}</span>
+                  <span class="text-xs text-[var(--m3-text-muted)]">{ver.date}</span>
+                  <span class="rounded-full bg-[var(--m3-surface-high)] px-3 py-0.5 text-[11px] font-semibold text-[var(--m3-text)]">
+                    {ver.apk}
+                  </span>
+                </div>
+                <p class="text-sm leading-relaxed text-[var(--m3-text-muted)]" data-i18n={`download.versions.${origIdx}.summary`}>
+                  {ver.summary}
+                </p>
+              </div>
+
+              <a
+                href={ver.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="shrink-0 rounded-full border border-[var(--m3-outline)] bg-[var(--m3-surface-high)] px-5 py-2.5 text-xs sm:text-sm font-bold text-[var(--m3-text)] hover:border-[var(--m3-primary)] hover:text-[var(--m3-primary)] transition-colors"
+                data-i18n="download.archiveBtn"
+              >
+                {t.download.archiveBtn}
+              </a>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <!-- Live GitHub Releases Fetcher & Lightweight Markdown Renderer -->
+  <script is:inline>
+    (() => {
+      const esc = (s) =>
+        s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+      const inlineFmt = (s) =>
+        esc(s)
+          .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-[var(--m3-text)]">$1</strong>')
+          .replace(/\*(.+?)\*/g, '<em class="italic opacity-95">$1</em>')
+          .replace(/`(.+?)`/g, '<code class="rounded bg-black/30 px-1.5 py-0.5 text-xs font-mono">$1</code>');
+
+      const renderMarkdownNotes = (md) => {
+        if (!md) return "";
+        const lines = md.split(/\r?\n/);
+        let html = "";
+        let inList = false;
+
+        for (const raw of lines) {
+          const line = raw.trim();
+          if (!line) {
+            if (inList) {
+              html += "</ul>";
+              inList = false;
+            }
+            continue;
+          }
+          if (line.startsWith("## ")) {
+            continue; // skip top ## What's New heading since card already has title
+          }
+          if (line.startsWith("### ")) {
+            if (inList) {
+              html += "</ul>";
+              inList = false;
+            }
+            html += `<h3 class="pt-2 font-display text-sm font-bold uppercase tracking-wider text-[var(--m3-primary)]">${inlineFmt(line.slice(4))}</h3>`;
+          } else if (line.startsWith("- ") || line.startsWith("* ")) {
+            if (!inList) {
+              html += '<ul class="space-y-1.5 pl-4 list-disc marker:text-[var(--m3-primary)]">';
+              inList = true;
+            }
+            html += `<li>${inlineFmt(line.slice(2))}</li>`;
+          } else {
+            if (inList) {
+              html += "</ul>";
+              inList = false;
+            }
+            html += `<p>${inlineFmt(line)}</p>`;
+          }
+        }
+        if (inList) html += "</ul>";
+        return html;
+      };
+
+      const formatMB = (bytes) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+
+      fetch("/api/releases")
+        .then((res) => (res.ok ? res.json() : Promise.reject()))
+        .catch(() =>
+          fetch("https://api.github.com/repos/Kharisdestianmaulana-hub/Sonora/releases").then((res) =>
+            res.ok ? res.json() : null
+          )
+        )
+        .then((releases) => {
+          if (!Array.isArray(releases) || releases.length === 0) return;
+
+          // Update Latest Release
+          const lat = releases[0];
+          const apk = (lat.assets || []).find((a) => a.name && a.name.endsWith(".apk"));
+          const dateStr = (lat.published_at || "").slice(0, 10);
+
+          const metaEl = document.getElementById("latest-meta");
+          const apkInfoEl = document.getElementById("latest-apk-info");
+          const titleEl = document.getElementById("latest-title");
+          const notesEl = document.getElementById("latest-notes");
+          const dlLinkEl = document.getElementById("latest-download-url");
+          const dlLabelEl = document.getElementById("latest-btn-label");
+          const tagUrlEl = document.getElementById("latest-tag-url");
+
+          if (metaEl) metaEl.textContent = `${lat.tag_name} • ${dateStr}`;
+          if (titleEl) titleEl.textContent = lat.name || `Sonora ${lat.tag_name}`;
+          if (apk && apkInfoEl) apkInfoEl.textContent = `${apk.name} • ${formatMB(apk.size)}`;
+          if (apk && dlLinkEl) dlLinkEl.href = apk.browser_download_url;
+          if (apk && dlLabelEl) {
+            const lang = localStorage.getItem("sonora_lang") || "en";
+            dlLabelEl.textContent = lang === "id" ? `Unduh ${apk.name}` : `Download ${apk.name}`;
+          }
+          if (tagUrlEl && lat.html_url) tagUrlEl.href = lat.html_url;
+          if (notesEl && lat.body) {
+            notesEl.removeAttribute("data-i18n");
+            notesEl.innerHTML = renderMarkdownNotes(lat.body);
+          }
+
+          // Update Previous Releases
+          const prevList = document.getElementById("previous-releases-list");
+          const prevItems = releases.slice(1);
+          if (prevList && prevItems.length > 0) {
+            const lang = localStorage.getItem("sonora_lang") || "en";
+            const btnText = lang === "id" ? "Unduh di GitHub" : "Download from GitHub";
+            prevList.innerHTML = prevItems
+              .map((ver, idx) => {
+                const vApk = (ver.assets || []).find((a) => a.name && a.name.endsWith(".apk"));
+                const vDate = (ver.published_at || "").slice(0, 10);
+                const radius =
+                  prevItems.length === 1
+                    ? "rounded-[1.75rem]"
+                    : idx === 0
+                    ? "rounded-t-[1.75rem] rounded-b-lg"
+                    : idx === prevItems.length - 1
+                    ? "rounded-t-lg rounded-b-[1.75rem]"
+                    : "rounded-lg";
+                const apkChip = vApk ? `${vApk.name} • ${formatMB(vApk.size)}` : ver.tag_name;
+                const dlHref = vApk ? vApk.browser_download_url : ver.html_url;
+
+                return `
+                  <div class="flex flex-col md:flex-row md:items-start justify-between gap-5 bg-[var(--m3-surface-high)] p-6 sm:p-7 shadow-md ${radius}">
+                    <div class="space-y-2.5 max-w-3xl">
+                      <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="rounded-full bg-[var(--m3-primary-container)] px-3 py-0.5 font-display text-sm font-bold text-[var(--m3-on-primary-container)]">${esc(ver.tag_name)}</span>
+                        <span class="text-xs text-[var(--m3-text-muted)]">${esc(vDate)}</span>
+                        <span class="rounded-full bg-[var(--m3-surface-container)] px-3 py-0.5 text-[11px] font-semibold text-[var(--m3-text)]">${esc(apkChip)}</span>
+                      </div>
+                      <div class="space-y-1.5 text-sm leading-relaxed text-[var(--m3-text-muted)]">
+                        ${renderMarkdownNotes(ver.body || "")}
+                      </div>
+                    </div>
+                    <a
+                      href="${esc(dlHref)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="shrink-0 self-start rounded-full bg-[var(--m3-primary)] px-5 py-2.5 text-xs sm:text-sm font-bold text-[var(--m3-on-primary)] hover:opacity-90 transition-opacity"
+                    >
+                      ${esc(btnText)}
+                    </a>
+                  </div>
+                `;
+              })
+              .join("");
+          }
+        })
+        .catch(() => {});
+    })();
+  </script>
+</Layout>

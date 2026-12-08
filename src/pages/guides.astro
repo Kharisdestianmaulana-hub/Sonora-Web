@@ -1,0 +1,102 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import { translations } from "../data/i18n";
+
+const t = translations.en;
+
+const cardStyles = [
+  "bg-[var(--m3-primary-container)] text-[var(--m3-on-primary-container)] rounded-[2.25rem] rounded-tr-xl",
+  "bg-[var(--m3-surface-high)] text-[var(--m3-text)] rounded-[2.25rem] rounded-bl-xl",
+  "bg-[var(--m3-tertiary-container)] text-[var(--m3-on-tertiary-container)] rounded-[2.25rem] rounded-tl-xl",
+  "bg-[var(--m3-surface-high)] text-[var(--m3-text)] rounded-[2.25rem] rounded-br-xl",
+  "bg-[var(--m3-primary-container)] text-[var(--m3-on-primary-container)] rounded-[2.25rem] rounded-tr-xl",
+];
+---
+
+<Layout title="Sonora Guides — User Walkthroughs">
+  <Navbar activePage="guides" />
+
+  <main class="mx-auto max-w-6xl px-4 pt-12 pb-20 overflow-x-hidden">
+    <div class="grid gap-10 lg:grid-cols-12 items-start">
+      <!-- Left Sticky Sidebar -->
+      <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+        <div>
+          <span
+            class="inline-block rounded-full bg-[var(--m3-primary-container)] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[var(--m3-on-primary-container)]"
+            data-i18n="guides.eyebrow"
+          >
+            {t.guides.eyebrow}
+          </span>
+          <h1 class="mt-4 font-display text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="guides.title">
+            {t.guides.title}
+          </h1>
+          <p class="mt-3 text-sm leading-relaxed text-[var(--m3-text-muted)]" data-i18n="guides.subtitle">
+            {t.guides.subtitle}
+          </p>
+        </div>
+
+        <!-- M3 Connected Segmented Sidebar List -->
+        <div class="hidden lg:flex flex-col gap-1.5">
+          {t.guides.items.map((guide, idx) => (
+            <a
+              href={`#guide-${idx}`}
+              class={`flex items-center gap-3 px-4 py-3 text-xs font-bold bg-[var(--m3-surface-high)] hover:bg-[var(--m3-primary)] hover:text-[var(--m3-on-primary)] transition-colors ${
+                idx === 0
+                  ? "rounded-t-2xl rounded-b-md"
+                  : idx === t.guides.items.length - 1
+                  ? "rounded-t-md rounded-b-2xl"
+                  : "rounded-md"
+              }`}
+            >
+              <span class="opacity-65">0{idx + 1}</span>
+              <span data-i18n={`guides.items.${idx}.title`}>{guide.title}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right Column: Alternating Solid Tonal Cards -->
+      <div class="lg:col-span-8 space-y-6">
+        {t.guides.items.map((guide, idx) => (
+          <article id={`guide-${idx}`} class={`scroll-mt-28 p-7 sm:p-8 shadow-lg ${cardStyles[idx % cardStyles.length]}`}>
+            <div class="flex items-center justify-between gap-4">
+              <span
+                class="inline-block rounded-full bg-black/25 px-3.5 py-1 text-xs font-bold"
+                data-i18n={`guides.items.${idx}.tag`}
+              >
+                {guide.tag}
+              </span>
+
+              <div class="relative flex h-10 w-10 items-center justify-center shrink-0">
+                <svg viewBox="0 0 200 200" class="absolute h-10 w-10" style="fill: var(--m3-primary);">
+                  <path d="M100,8 C115,8 122,22 135,27 C148,32 162,24 172,35 C182,46 174,60 179,73 C184,86 196,92 196,105 C196,118 184,124 179,137 C174,150 182,164 172,175 C162,186 148,178 135,183 C122,188 115,196 100,196 C85,196 78,188 65,183 C52,178 38,186 28,175 C18,164 26,150 21,137 C16,124 4,118 4,105 C4,92 16,86 21,73 C26,60 18,46 28,35 C38,24 52,32 65,27 C78,22 85,8 100,8 Z" />
+                </svg>
+                <span class="relative font-display text-xs font-bold text-[var(--m3-on-primary)]">0{idx + 1}</span>
+              </div>
+            </div>
+
+            <h2 class="mt-4 font-display text-xl sm:text-2xl font-bold" data-i18n={`guides.items.${idx}.title`}>
+              {guide.title}
+            </h2>
+            <p class="mt-1.5 text-sm font-medium opacity-90" data-i18n={`guides.items.${idx}.summary`}>
+              {guide.summary}
+            </p>
+
+            <ul class="mt-4 space-y-2.5 border-t border-white/15 pt-4 text-sm leading-relaxed opacity-85">
+              {guide.points.map((pt, pIdx) => (
+                <li class="flex gap-3">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--m3-primary)]"></span>
+                  <span data-i18n={`guides.items.${idx}.points.${pIdx}`}>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,609 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import { translations } from "../data/i18n";
+
+const t = translations.en;
+---
+
+<Layout>
+  <Navbar activePage="home" />
+
+  <main class="overflow-x-hidden">
+    <!-- 1. Full-Viewport Open-Canvas Dual-Phone Hero -->
+    <section class="relative overflow-hidden mx-auto max-w-6xl px-4 min-h-[calc(100svh-124px)] flex items-center py-10 md:py-12">
+      <div class="w-full grid items-center gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-6 space-y-6">
+          <span
+            class="inline-flex items-center gap-2 rounded-full bg-[var(--m3-primary-container)] px-4 py-1.5 text-xs font-bold text-[var(--m3-on-primary-container)]"
+            data-i18n="hero.badge"
+          >
+            {t.hero.badge}
+          </span>
+
+          <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.04] tracking-tight">
+            <span data-i18n="hero.titleLine1">{t.hero.titleLine1}</span>
+            <br />
+            <span class="text-[var(--m3-primary)]" data-i18n="hero.titleAccent">{t.hero.titleAccent}</span>
+          </h1>
+
+          <p class="max-w-lg text-base sm:text-lg leading-relaxed text-[var(--m3-text-muted)]" data-i18n="hero.subtitle">
+            {t.hero.subtitle}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="/download"
+              class="inline-flex items-center gap-2 rounded-full bg-[var(--m3-primary)] px-6 py-3.5 text-sm font-bold text-[var(--m3-on-primary)] shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-transform"
+            >
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+              </svg>
+              <span data-i18n="hero.ctaPrimary">{t.hero.ctaPrimary}</span>
+            </a>
+
+            <a
+              href="/guides"
+              class="inline-flex items-center gap-2 rounded-full border border-[var(--m3-outline)] bg-[var(--m3-surface-container)] px-6 py-3.5 text-sm font-semibold text-[var(--m3-text)] hover:border-[var(--m3-primary)] transition-colors"
+              data-i18n="hero.ctaSecondary"
+            >
+              {t.hero.ctaSecondary}
+            </a>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="rounded-full bg-[var(--m3-surface-container)] border border-[var(--m3-outline)]/60 px-3.5 py-1 text-xs font-semibold text-[var(--m3-text-muted)]" data-i18n="hero.chip1">{t.hero.chip1}</span>
+            <span class="rounded-full bg-[var(--m3-surface-container)] border border-[var(--m3-outline)]/60 px-3.5 py-1 text-xs font-semibold text-[var(--m3-text-muted)]" data-i18n="hero.chip2">{t.hero.chip2}</span>
+            <span class="rounded-full bg-[var(--m3-surface-container)] border border-[var(--m3-outline)]/60 px-3.5 py-1 text-xs font-semibold text-[var(--m3-text-muted)]" data-i18n="hero.chip3">{t.hero.chip3}</span>
+            <span class="rounded-full bg-[var(--m3-surface-container)] border border-[var(--m3-outline)]/60 px-3.5 py-1 text-xs font-semibold text-[var(--m3-text-muted)]" data-i18n="hero.chip4">{t.hero.chip4}</span>
+          </div>
+        </div>
+
+        <!-- Giant Expressive Flower + Dual Layered Phones -->
+        <div class="lg:col-span-6 relative flex items-center justify-center min-h-[430px] sm:min-h-[490px]">
+          <svg
+            viewBox="0 0 200 200"
+            class="animate-slow-spin pointer-events-none absolute h-[340px] w-[340px] sm:h-[430px] sm:w-[430px] opacity-25"
+            style="fill: var(--m3-primary);"
+          >
+            <path d="M100,8 C115,8 122,22 135,27 C148,32 162,24 172,35 C182,46 174,60 179,73 C184,86 196,92 196,105 C196,118 184,124 179,137 C174,150 182,164 172,175 C162,186 148,178 135,183 C122,188 115,196 100,196 C85,196 78,188 65,183 C52,178 38,186 28,175 C18,164 26,150 21,137 C16,124 4,118 4,105 C4,92 16,86 21,73 C26,60 18,46 28,35 C38,24 52,32 65,27 C78,22 85,8 100,8 Z" />
+          </svg>
+
+          <div
+            class="relative -mr-10 -rotate-6 translate-y-4 w-[175px] sm:w-[215px] overflow-hidden rounded-[1.8rem] border-[3px] border-[var(--m3-outline)] bg-black shadow-2xl opacity-90"
+          >
+            <img src="/images/home.webp" alt="Sonora Home" class="w-full h-auto object-cover" />
+          </div>
+
+          <div
+            class="relative z-10 rotate-2 -translate-y-2 w-[195px] sm:w-[235px] overflow-hidden rounded-[2rem] border-[4px] border-[var(--m3-primary)]/70 bg-black shadow-[0_25px_60px_rgba(0,0,0,0.65)]"
+          >
+            <img src="/images/player.webp" alt="Sonora Full Player" class="w-full h-auto object-cover" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive 2-Column Feature Stage -->
+    <section id="stage" class="mx-auto max-w-6xl px-4 py-12 md:py-20">
+      <div class="mb-10 max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-[var(--m3-primary)]" data-i18n="stage.eyebrow">
+          {t.stage.eyebrow}
+        </p>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="stage.title">
+          {t.stage.title}
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-[var(--m3-text-muted)]" data-i18n="stage.subtitle">
+          {t.stage.subtitle}
+        </p>
+      </div>
+
+      <div class="grid gap-8 lg:grid-cols-12 items-start">
+        <div class="lg:col-span-5 space-y-2">
+          {t.stage.items.map((item, idx) => (
+            <button
+              type="button"
+              data-stage-idx={idx}
+              class={`stage-btn w-full text-left rounded-2xl border px-5 py-4 transition-all cursor-pointer ${
+                idx === 0
+                  ? "bg-[var(--m3-primary-container)] border-[var(--m3-primary)]/60 text-[var(--m3-on-primary-container)]"
+                  : "bg-[var(--m3-surface-container)] border-[var(--m3-outline)]/50 text-[var(--m3-text)] hover:border-[var(--m3-primary)]/40"
+              }`}
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider opacity-75" data-i18n={`stage.items.${idx}.tag`}>
+                  {item.tag}
+                </span>
+                <span class="text-xs opacity-60">→</span>
+              </div>
+              <div class="mt-1 font-display text-base sm:text-lg font-bold" data-i18n={`stage.items.${idx}.title`}>
+                {item.title}
+              </div>
+              <p
+                class={`stage-desc mt-1.5 text-xs sm:text-sm leading-relaxed opacity-85 ${idx === 0 ? "" : "hidden"}`}
+                data-i18n={`stage.items.${idx}.desc`}
+              >
+                {item.desc}
+              </p>
+            </button>
+          ))}
+        </div>
+
+        <div class="lg:col-span-7 lg:sticky lg:top-28">
+          <div
+            class="relative flex flex-col items-center justify-center overflow-hidden rounded-[2.25rem] border border-[var(--m3-outline)]/60 bg-[var(--m3-surface-container)] p-6 sm:p-10 min-h-[520px] sm:min-h-[580px]"
+          >
+            <div
+              class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full opacity-20 blur-3xl"
+              style="background: var(--m3-tertiary);"
+            ></div>
+
+            <div class="relative z-10 mb-5 flex items-center gap-2">
+              <span
+                id="stage-active-tag"
+                class="rounded-full bg-[var(--m3-surface-high)] px-3.5 py-1 text-xs font-bold text-[var(--m3-primary)]"
+              >
+                {t.stage.items[0].tag}
+              </span>
+              <span id="stage-active-title" class="font-display text-sm font-bold text-[var(--m3-text)]">
+                {t.stage.items[0].title}
+              </span>
+            </div>
+
+            <div
+              id="stage-frame"
+              class="relative z-10 w-[235px] sm:w-[260px] overflow-hidden rounded-[2rem] border-[4px] border-[var(--m3-outline)] bg-black shadow-2xl transition-all duration-300"
+            >
+              <img id="stage-img" src={t.stage.items[0].img} alt={t.stage.items[0].title} class="w-full h-auto object-cover" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Material 3 Expressive Asymmetric Mosaic (7:5 + 5:7) -->
+    <section id="pillars" class="mx-auto max-w-6xl px-4 py-12 md:py-20">
+      <div class="mb-10 max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-[var(--m3-primary)]" data-i18n="pillars.eyebrow">
+          {t.pillars.eyebrow}
+        </p>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="pillars.title">
+          {t.pillars.title}
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-[var(--m3-text-muted)]" data-i18n="pillars.subtitle">
+          {t.pillars.subtitle}
+        </p>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-12">
+        <!-- Card 1 (7 cols): Solid Primary Container + Equalizer & Squiggly Wave -->
+        <div
+          class="md:col-span-7 rounded-[2.5rem] rounded-tr-xl bg-[var(--m3-primary-container)] text-[var(--m3-on-primary-container)] p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-lg"
+        >
+          <div class="flex items-center justify-between gap-4">
+            <span
+              class="rounded-full bg-black/25 px-3.5 py-1 text-xs font-bold text-[var(--m3-on-primary-container)]"
+              data-i18n="pillars.audio.badge"
+            >
+              {t.pillars.audio.badge}
+            </span>
+
+            <!-- Animated 5-Bar Equalizer -->
+            <div class="flex items-end gap-1 h-6 px-2.5 py-1 rounded-full bg-black/25">
+              <span class="eq-bar w-1 h-4 rounded-full bg-[var(--m3-primary)]" style="animation-delay: 0s"></span>
+              <span class="eq-bar w-1 h-5 rounded-full bg-[var(--m3-primary)]" style="animation-delay: 0.2s"></span>
+              <span class="eq-bar w-1 h-3 rounded-full bg-[var(--m3-primary)]" style="animation-delay: 0.4s"></span>
+              <span class="eq-bar w-1 h-5 rounded-full bg-[var(--m3-primary)]" style="animation-delay: 0.15s"></span>
+              <span class="eq-bar w-1 h-3.5 rounded-full bg-[var(--m3-primary)]" style="animation-delay: 0.35s"></span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            {t.pillars.audio.pills.map((pill, idx) => (
+              <span
+                class={`rounded-full px-3.5 py-1.5 text-xs font-bold ${
+                  idx === 0
+                    ? "bg-[var(--m3-primary)] text-[var(--m3-on-primary)]"
+                    : "bg-black/25 text-[var(--m3-on-primary-container)]"
+                }`}
+                data-i18n={`pillars.audio.pills.${idx}`}
+              >
+                {pill}
+              </span>
+            ))}
+          </div>
+
+          <div class="overflow-hidden rounded-full bg-black/25 px-4 py-2.5">
+            <svg viewBox="0 0 320 14" class="h-3.5 w-[352px] animate-wave-slide" fill="none">
+              <path
+                d="M0 7 Q 8 1, 16 7 T 32 7 T 48 7 T 64 7 T 80 7 T 96 7 T 112 7 T 128 7 T 144 7 T 160 7 T 176 7 T 192 7 T 208 7 T 224 7 T 240 7 T 256 7 T 272 7 T 288 7 T 304 7 T 320 7 T 336 7"
+                stroke="var(--m3-primary)"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+
+          <div>
+            <h3 class="font-display text-2xl font-bold" data-i18n="pillars.audio.title">{t.pillars.audio.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--m3-on-primary-container)]/85" data-i18n="pillars.audio.desc">
+              {t.pillars.audio.desc}
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2 (5 cols): Solid Tertiary Container + Live 3-Line Synced Lyrics -->
+        <div
+          class="md:col-span-5 rounded-[2.5rem] rounded-bl-xl bg-[var(--m3-tertiary-container)] text-[var(--m3-on-tertiary-container)] p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-lg"
+        >
+          <span
+            class="self-start rounded-full bg-black/25 px-3.5 py-1 text-xs font-bold text-[var(--m3-on-tertiary-container)]"
+            data-i18n="pillars.lyrics.badge"
+          >
+            {t.pillars.lyrics.badge}
+          </span>
+
+          <div class="space-y-1.5 font-display text-lg sm:text-xl font-bold">
+            <div class="opacity-45" data-i18n="pillars.lyrics.line1">{t.pillars.lyrics.line1}</div>
+            <div class="text-[var(--m3-tertiary)] text-xl sm:text-2xl" data-i18n="pillars.lyrics.line2">{t.pillars.lyrics.line2}</div>
+            <div class="opacity-45" data-i18n="pillars.lyrics.line3">{t.pillars.lyrics.line3}</div>
+          </div>
+
+          <div>
+            <h3 class="font-display text-xl font-bold" data-i18n="pillars.lyrics.title">{t.pillars.lyrics.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--m3-on-tertiary-container)]/85" data-i18n="pillars.lyrics.desc">
+              {t.pillars.lyrics.desc}
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3 (5 cols): Solid Surface High + Offline & Backup Pills -->
+        <div class="md:col-span-5 rounded-[2.5rem] rounded-tl-xl bg-[var(--m3-surface-high)] p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-lg">
+          <div class="flex items-center justify-between">
+            <span
+              class="rounded-full bg-[var(--m3-surface-high)] px-3.5 py-1 text-xs font-bold text-[var(--m3-primary)]"
+              data-i18n="pillars.offline.badge"
+            >
+              {t.pillars.offline.badge}
+            </span>
+            <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--m3-primary-container)] text-[var(--m3-on-primary-container)]">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+              </svg>
+            </span>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-2xl border border-[var(--m3-outline)] bg-[var(--m3-surface-high)] px-3.5 py-2 text-xs font-mono font-bold text-[var(--m3-text)]" data-i18n="pillars.offline.pill1">
+              {t.pillars.offline.pill1}
+            </span>
+            <span class="rounded-2xl border border-[var(--m3-primary)]/40 bg-[var(--m3-primary-container)]/60 px-3.5 py-2 text-xs font-mono font-bold text-[var(--m3-on-primary-container)]" data-i18n="pillars.offline.pill2">
+              {t.pillars.offline.pill2}
+            </span>
+          </div>
+
+          <div>
+            <h3 class="font-display text-xl font-bold" data-i18n="pillars.offline.title">{t.pillars.offline.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--m3-text-muted)]" data-i18n="pillars.offline.desc">
+              {t.pillars.offline.desc}
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 4 (7 cols): Solid Surface Container + Live Material You Theme Swatches -->
+        <div class="md:col-span-7 rounded-[2.5rem] rounded-br-xl bg-[var(--m3-surface-high)] p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span
+              class="rounded-full bg-[var(--m3-surface-high)] px-3.5 py-1 text-xs font-bold text-[var(--m3-primary)]"
+              data-i18n="pillars.theme.badge"
+            >
+              {t.pillars.theme.badge}
+            </span>
+            <span class="text-xs font-semibold text-[var(--m3-text-muted)]">Dynamic Color</span>
+          </div>
+
+          <!-- Clickable Expressive Swatch Pills -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <button
+              type="button"
+              data-inline-theme="lavender"
+              class="inline-theme-btn flex items-center gap-2.5 rounded-2xl border border-[var(--m3-outline)]/70 bg-[var(--m3-surface-high)] px-3.5 py-3 text-xs font-bold hover:border-[#d0bcff] transition-all cursor-pointer"
+            >
+              <span class="h-5 w-5 rounded-full bg-[#d0bcff] shrink-0"></span>
+              <span>Lavender</span>
+            </button>
+            <button
+              type="button"
+              data-inline-theme="coral"
+              class="inline-theme-btn flex items-center gap-2.5 rounded-2xl border border-[var(--m3-outline)]/70 bg-[var(--m3-surface-high)] px-3.5 py-3 text-xs font-bold hover:border-[#ffb2be] transition-all cursor-pointer"
+            >
+              <span class="h-5 w-5 rounded-full bg-[#ffb2be] shrink-0"></span>
+              <span>Coral</span>
+            </button>
+            <button
+              type="button"
+              data-inline-theme="mint"
+              class="inline-theme-btn flex items-center gap-2.5 rounded-2xl border border-[var(--m3-outline)]/70 bg-[var(--m3-surface-high)] px-3.5 py-3 text-xs font-bold hover:border-[#74f8e5] transition-all cursor-pointer"
+            >
+              <span class="h-5 w-5 rounded-full bg-[#74f8e5] shrink-0"></span>
+              <span>Mint</span>
+            </button>
+            <button
+              type="button"
+              data-inline-theme="gold"
+              class="inline-theme-btn flex items-center gap-2.5 rounded-2xl border border-[var(--m3-outline)]/70 bg-[var(--m3-surface-high)] px-3.5 py-3 text-xs font-bold hover:border-[#ffc168] transition-all cursor-pointer"
+            >
+              <span class="h-5 w-5 rounded-full bg-[#ffc168] shrink-0"></span>
+              <span>Gold</span>
+            </button>
+          </div>
+
+          <div>
+            <h3 class="font-display text-2xl font-bold" data-i18n="pillars.theme.title">{t.pillars.theme.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--m3-text-muted)]" data-i18n="pillars.theme.desc">
+              {t.pillars.theme.desc}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Connected M3 Expressive Stepper (Mulai Cepat) -->
+    <section id="install" class="m3-pattern-bg border-y border-[var(--m3-outline)]/40 py-14 md:py-20">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="mb-8">
+          <p class="text-xs font-bold uppercase tracking-widest text-[var(--m3-primary)]" data-i18n="install.eyebrow">
+            {t.install.eyebrow}
+          </p>
+          <h2 class="mt-1.5 font-display text-2xl sm:text-3xl font-bold" data-i18n="install.title">
+            {t.install.title}
+          </h2>
+        </div>
+
+        <div class="grid gap-1.5 md:grid-cols-3">
+          {t.install.steps.map((st, idx) => (
+            <div
+              class={`border border-[var(--m3-outline)]/60 bg-[var(--m3-surface-container)] p-6 sm:p-7 flex flex-col gap-4 ${
+                idx === 0
+                  ? "rounded-t-[2rem] rounded-b-lg md:rounded-l-[2rem] md:rounded-r-lg"
+                  : idx === t.install.steps.length - 1
+                  ? "rounded-t-lg rounded-b-[2rem] md:rounded-r-[2rem] md:rounded-l-lg"
+                  : "rounded-lg"
+              }`}
+            >
+              <div class="relative flex h-12 w-12 items-center justify-center">
+                <svg viewBox="0 0 200 200" class="absolute h-12 w-12" style="fill: var(--m3-primary-container);">
+                  <path d="M100,8 C115,8 122,22 135,27 C148,32 162,24 172,35 C182,46 174,60 179,73 C184,86 196,92 196,105 C196,118 184,124 179,137 C174,150 182,164 172,175 C162,186 148,178 135,183 C122,188 115,196 100,196 C85,196 78,188 65,183 C52,178 38,186 28,175 C18,164 26,150 21,137 C16,124 4,118 4,105 C4,92 16,86 21,73 C26,60 18,46 28,35 C38,24 52,32 65,27 C78,22 85,8 100,8 Z" />
+                </svg>
+                <span class="relative font-display text-sm font-bold text-[var(--m3-on-primary-container)]">{st.num}</span>
+              </div>
+
+              <div>
+                <h3 class="font-display text-lg font-bold" data-i18n={`install.steps.${idx}.title`}>{st.title}</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-[var(--m3-text-muted)]" data-i18n={`install.steps.${idx}.desc`}>{st.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ Option A: Interactive Question Pills + Solid Tonal Answer Card -->
+    <section id="faq" class="mx-auto max-w-6xl px-4 py-14 md:py-20">
+      <div class="mb-10 max-w-2xl">
+        <span
+          class="inline-block rounded-full bg-[var(--m3-tertiary-container)] px-4 py-1 text-xs font-bold uppercase tracking-widest text-[var(--m3-on-tertiary-container)]"
+          data-i18n="faq.eyebrow"
+        >
+          {t.faq.eyebrow}
+        </span>
+        <h2 class="mt-3 font-display text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="faq.title">
+          {t.faq.title}
+        </h2>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-12 items-stretch">
+        <!-- Left: Clickable Question Pills -->
+        <div class="lg:col-span-6 flex flex-col gap-2">
+          {t.faq.items.map((item, idx) => (
+            <button
+              type="button"
+              data-faq-idx={idx}
+              class={`faq-pill-btn w-full text-left px-5 py-4 rounded-2xl transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                idx === 0
+                  ? "bg-[var(--m3-primary)] text-[var(--m3-on-primary)] font-bold shadow-md"
+                  : "bg-[var(--m3-surface-high)] text-[var(--m3-text)] hover:bg-[var(--m3-primary-container)]/60"
+              }`}
+            >
+              <span class="font-display text-sm sm:text-base font-bold" data-i18n={`faq.items.${idx}.q`}>{item.q}</span>
+              <span class="shrink-0 text-xs font-bold opacity-75">0{idx + 1}</span>
+            </button>
+          ))}
+        </div>
+
+        <!-- Right: Solid Tonal Answer Card -->
+        <div class="lg:col-span-6">
+          <div class="relative overflow-hidden h-full rounded-[2.5rem] rounded-tr-xl bg-[var(--m3-primary-container)] text-[var(--m3-on-primary-container)] p-8 sm:p-10 flex flex-col justify-between gap-6 shadow-xl">
+            <svg
+              viewBox="0 0 200 200"
+              class="animate-slow-spin pointer-events-none absolute -right-12 -bottom-12 h-48 w-48 opacity-20"
+              style="fill: var(--m3-primary);"
+            >
+              <path d="M100,8 C115,8 122,22 135,27 C148,32 162,24 172,35 C182,46 174,60 179,73 C184,86 196,92 196,105 C196,118 184,124 179,137 C174,150 182,164 172,175 C162,186 148,178 135,183 C122,188 115,196 100,196 C85,196 78,188 65,183 C52,178 38,186 28,175 C18,164 26,150 21,137 C16,124 4,118 4,105 C4,92 16,86 21,73 C26,60 18,46 28,35 C38,24 52,32 65,27 C78,22 85,8 100,8 Z" />
+            </svg>
+
+            <div class="relative flex items-center gap-3">
+              <div class="relative flex h-12 w-12 items-center justify-center shrink-0">
+                <svg viewBox="0 0 200 200" class="absolute h-12 w-12" style="fill: var(--m3-primary);">
+                  <path d="M100,8 C115,8 122,22 135,27 C148,32 162,24 172,35 C182,46 174,60 179,73 C184,86 196,92 196,105 C196,118 184,124 179,137 C174,150 182,164 172,175 C162,186 148,178 135,183 C122,188 115,196 100,196 C85,196 78,188 65,183 C52,178 38,186 28,175 C18,164 26,150 21,137 C16,124 4,118 4,105 C4,92 16,86 21,73 C26,60 18,46 28,35 C38,24 52,32 65,27 C78,22 85,8 100,8 Z" />
+                </svg>
+                <span id="faq-answer-num" class="relative font-display text-sm font-bold text-[var(--m3-on-primary)]">01</span>
+              </div>
+              <h3 id="faq-answer-q" class="font-display text-xl sm:text-2xl font-bold leading-snug">
+                {t.faq.items[0].q}
+              </h3>
+            </div>
+
+            <p id="faq-answer-a" class="relative text-base sm:text-lg leading-relaxed opacity-95">
+              {t.faq.items[0].a}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Solid Tonal Expressive CTA Banner + Connected Buttons -->
+    <section class="mx-auto max-w-6xl px-4 pb-16">
+      <div
+        class="relative overflow-hidden rounded-[2.5rem] bg-[var(--m3-primary-container)] px-7 py-10 sm:px-12 sm:py-14 shadow-2xl"
+      >
+        <!-- Giant Expressive Flowers in Corners -->
+        <svg
+          viewBox="0 0 200 200"
+          class="animate-slow-spin pointer-events-none absolute -left-20 -bottom-24 h-64 w-64 opacity-20"
+          style="fill: var(--m3-primary);"
+        >
+          <path d="M100,8 C115,8 122,22 135,27 C148,32 162,24 172,35 C182,46 174,60 179,73 C184,86 196,92 196,105 C196,118 184,124 179,137 C174,150 182,164 172,175 C162,186 148,178 135,183 C122,188 115,196 100,196 C85,196 78,188 65,183 C52,178 38,186 28,175 C18,164 26,150 21,137 C16,124 4,118 4,105 C4,92 16,86 21,73 C26,60 18,46 28,35 C38,24 52,32 65,27 C78,22 85,8 100,8 Z" />
+        </svg>
+        <svg
+          viewBox="0 0 200 200"
+          class="animate-slow-spin pointer-events-none absolute -right-16 -top-20 h-60 w-60 opacity-20"
+          style="fill: var(--m3-tertiary);"
+        >
+          <path d="M100,8 C115,8 122,22 135,27 C148,32 162,24 172,35 C182,46 174,60 179,73 C184,86 196,92 196,105 C196,118 184,124 179,137 C174,150 182,164 172,175 C162,186 148,178 135,183 C122,188 115,196 100,196 C85,196 78,188 65,183 C52,178 38,186 28,175 C18,164 26,150 21,137 C16,124 4,118 4,105 C4,92 16,86 21,73 C26,60 18,46 28,35 C38,24 52,32 65,27 C78,22 85,8 100,8 Z" />
+        </svg>
+
+        <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="flex items-center gap-5">
+            <div class="relative hidden sm:flex h-20 w-20 shrink-0 items-center justify-center">
+              <svg viewBox="0 0 200 200" class="animate-slow-spin absolute h-20 w-20" style="fill: var(--m3-primary);">
+                <path d="M100,8 C115,8 122,22 135,27 C148,32 162,24 172,35 C182,46 174,60 179,73 C184,86 196,92 196,105 C196,118 184,124 179,137 C174,150 182,164 172,175 C162,186 148,178 135,183 C122,188 115,196 100,196 C85,196 78,188 65,183 C52,178 38,186 28,175 C18,164 26,150 21,137 C16,124 4,118 4,105 C4,92 16,86 21,73 C26,60 18,46 28,35 C38,24 52,32 65,27 C78,22 85,8 100,8 Z" />
+              </svg>
+              <img src="/images/logo.png" alt="Sonora Icon" class="relative z-10 h-11 w-11 rounded-full shadow-md" />
+            </div>
+
+            <div>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold text-[var(--m3-on-primary-container)]" data-i18n="outro.title">
+                {t.outro.title}
+              </h2>
+              <p class="mt-1.5 text-sm sm:text-base text-[var(--m3-on-primary-container)]/85" data-i18n="outro.subtitle">
+                {t.outro.subtitle}
+              </p>
+            </div>
+          </div>
+
+          <!-- M3 Connected Button Group -->
+          <div class="inline-flex flex-wrap sm:flex-nowrap items-center gap-1.5 shrink-0">
+            <a
+              href="/download"
+              class="rounded-l-full rounded-r-xl bg-[var(--m3-primary)] px-6 py-3.5 text-sm font-bold text-[var(--m3-on-primary)] shadow-lg hover:opacity-95 transition-opacity"
+              data-i18n="outro.primary"
+            >
+              {t.outro.primary}
+            </a>
+            <a
+              href="/guides"
+              class="rounded-r-full rounded-l-xl bg-black/30 border border-white/15 px-6 py-3.5 text-sm font-semibold text-[var(--m3-on-primary-container)] hover:bg-black/45 transition-colors"
+              data-i18n="outro.secondary"
+            >
+              {t.outro.secondary}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script is:inline define:vars={{ translations }}>
+    (() => {
+      let currentLang = localStorage.getItem("sonora_lang") || "en";
+      let currentStageIdx = 0;
+
+      const stageBtns = document.querySelectorAll(".stage-btn");
+      const stageImg = document.getElementById("stage-img");
+      const stageFrame = document.getElementById("stage-frame");
+      const stageTag = document.getElementById("stage-active-tag");
+      const stageTitle = document.getElementById("stage-active-title");
+
+      const updateStage = (idx) => {
+        currentStageIdx = idx;
+        const item = translations[currentLang].stage.items[idx];
+        stageImg.src = item.img;
+        stageImg.alt = item.title;
+        stageTag.textContent = item.tag;
+        stageTitle.textContent = item.title;
+
+        if (item.landscape) {
+          stageFrame.classList.remove("w-[235px]", "sm:w-[260px]", "rounded-[2rem]");
+          stageFrame.classList.add("w-full", "max-w-[560px]", "rounded-2xl");
+        } else {
+          stageFrame.classList.remove("w-full", "max-w-[560px]", "rounded-2xl");
+          stageFrame.classList.add("w-[235px]", "sm:w-[260px]", "rounded-[2rem]");
+        }
+
+        stageBtns.forEach((btn, i) => {
+          const active = i === idx;
+          const desc = btn.querySelector(".stage-desc");
+          btn.classList.toggle("bg-[var(--m3-primary-container)]", active);
+          btn.classList.toggle("border-[var(--m3-primary)]/60", active);
+          btn.classList.toggle("text-[var(--m3-on-primary-container)]", active);
+          btn.classList.toggle("bg-[var(--m3-surface-container)]", !active);
+          btn.classList.toggle("border-[var(--m3-outline)]/50", !active);
+          btn.classList.toggle("text-[var(--m3-text)]", !active);
+          if (desc) desc.classList.toggle("hidden", !active);
+        });
+      };
+
+      stageBtns.forEach((btn) => {
+        btn.addEventListener("click", () => updateStage(Number(btn.getAttribute("data-stage-idx"))));
+      });
+
+      window.addEventListener("sonora:langchange", (e) => {
+        currentLang = e.detail.lang;
+        updateStage(currentStageIdx);
+        updateFaq(currentFaqIdx);
+      });
+
+      // FAQ Option A: Interactive Pills + Solid Answer Card
+      let currentFaqIdx = 0;
+      const faqBtns = document.querySelectorAll(".faq-pill-btn");
+      const faqNum = document.getElementById("faq-answer-num");
+      const faqQ = document.getElementById("faq-answer-q");
+      const faqA = document.getElementById("faq-answer-a");
+
+      const updateFaq = (idx) => {
+        currentFaqIdx = idx;
+        const item = translations[currentLang].faq.items[idx];
+        if (faqNum) faqNum.textContent = `0${idx + 1}`;
+        if (faqQ) faqQ.textContent = item.q;
+        if (faqA) faqA.textContent = item.a;
+
+        faqBtns.forEach((btn, i) => {
+          const active = i === idx;
+          btn.classList.toggle("bg-[var(--m3-primary)]", active);
+          btn.classList.toggle("text-[var(--m3-on-primary)]", active);
+          btn.classList.toggle("shadow-md", active);
+          btn.classList.toggle("bg-[var(--m3-surface-high)]", !active);
+          btn.classList.toggle("text-[var(--m3-text)]", !active);
+          btn.classList.toggle("hover:bg-[var(--m3-primary-container)]/60", !active);
+        });
+      };
+
+      faqBtns.forEach((btn) => {
+        btn.addEventListener("click", () => updateFaq(Number(btn.getAttribute("data-faq-idx"))));
+      });
+
+      // Inline Material You Theme Swatch Buttons inside Card 4
+      document.querySelectorAll("[data-inline-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const theme = btn.getAttribute("data-inline-theme");
+          document.documentElement.setAttribute("data-theme", theme);
+          localStorage.setItem("sonora_theme", theme);
+        });
+      });
+    })();
+  </script>
+</Layout>

@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="lavender"] {
+  --m3-surface: #141218;
+  --m3-surface-container: #1d1b22;
+  --m3-surface-high: #28252f;
+  --m3-primary: #d0bcff;
+  --m3-on-primary: #381e72;
+  --m3-primary-container: #4f378b;
+  --m3-on-primary-container: #eaddff;
+  --m3-secondary: #ccc2dc;
+  --m3-tertiary: #efb8c8;
+  --m3-tertiary-container: #633b48;
+  --m3-on-tertiary-container: #ffd8e4;
+  --m3-outline: #49454f;
+  --m3-text: #e6e0e9;
+  --m3-text-muted: #cac4d0;
+}
+
+[data-theme="coral"] {
+  --m3-surface: #181113;
+  --m3-surface-container: #231a1d;
+  --m3-surface-high: #2e2327;
+  --m3-primary: #ffb2be;
+  --m3-on-primary: #660020;
+  --m3-primary-container: #8c1d3d;
+  --m3-on-primary-container: #ffd9df;
+  --m3-secondary: #e5bdc2;
+  --m3-tertiary: #ecc06c;
+  --m3-tertiary-container: #5c4300;
+  --m3-on-tertiary-container: #ffdf9e;
+  --m3-outline: #524346;
+  --m3-text: #ede0e2;
+  --m3-text-muted: #d5c2c5;
+}
+
+[data-theme="mint"] {
+  --m3-surface: #0f1514;
+  --m3-surface-container: #17201f;
+  --m3-surface-high: #212c2a;
+  --m3-primary: #74f8e5;
+  --m3-on-primary: #003731;
+  --m3-primary-container: #005048;
+  --m3-on-primary-container: #a0f6ea;
+  --m3-secondary: #b1ccc7;
+  --m3-tertiary: #adc6ff;
+  --m3-tertiary-container: #2b4678;
+  --m3-on-tertiary-container: #d8e2ff;
+  --m3-outline: #3f4947;
+  --m3-text: #dee4e2;
+  --m3-text-muted: #bec9c6;
+}
+
+[data-theme="gold"] {
+  --m3-surface: #17130b;
+  --m3-surface-container: #221c12;
+  --m3-surface-high: #2d261a;
+  --m3-primary: #ffc168;
+  --m3-on-primary: #452b00;
+  --m3-primary-container: #633f00;
+  --m3-on-primary-container: #ffddb3;
+  --m3-secondary: #dec2a2;
+  --m3-tertiary: #b8cf9c;
+  --m3-tertiary-container: #394d26;
+  --m3-on-tertiary-container: #d4ebb7;
+  --m3-outline: #4f4539;
+  --m3-text: #ebe1d4;
+  --m3-text-muted: #d1c5b4;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--m3-surface);
+  color: var(--m3-text);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  background-color: var(--m3-surface);
+  color: var(--m3-text);
+  transition: background-color 350ms ease, color 350ms ease;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.font-display {
+  font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+}
+
+/* Material You subtle dot/shape pattern */
+.m3-pattern-bg {
+  background-image: radial-gradient(color-mix(in srgb, var(--m3-primary) 12%, transparent) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+
+/* Wavy squircle slow spin */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 28s linear infinite;
+}
+
+/* Squiggly wave slide */
+@keyframes wave-slide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-32px);
+  }
+}
+
+.animate-wave-slide {
+  animation: wave-slide 1.8s linear infinite;
+}
+
+@keyframes eq-bounce {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-bounce 1.1s ease-in-out infinite;
+}
+
+/* Expressive spring hover */
+.m3-card {
+  background-color: var(--m3-surface-container);
+  border: 1px solid color-mix(in srgb, var(--m3-outline) 55%, transparent);
+  transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 350ms ease,
+    border-color 280ms ease;
+}
+
+.m3-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--m3-primary) 45%, transparent);
+}
