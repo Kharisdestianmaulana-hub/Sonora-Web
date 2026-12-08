@@ -222,6 +222,7 @@ export const translations = {
       items: [
         {
           tag: "Account & Privacy",
+          img: "/images/guide-no-login.webp",
           title: "Using Sonora without a Google login",
           summary: "Almost everything works right out of the box—no account required.",
           points: [
@@ -232,6 +233,7 @@ export const translations = {
         },
         {
           tag: "Setup & Updates",
+          img: "/images/settings-backup.webp",
           title: "Installing, updating, and moving to a new phone",
           summary: "Keep your playlists and listening history safe when switching devices.",
           points: [
@@ -241,6 +243,7 @@ export const translations = {
         },
         {
           tag: "Offline Music",
+          img: "/images/downloads.webp",
           title: "Saving songs for offline listening",
           summary: "Pick the file size and audio quality that fits your storage.",
           points: [
@@ -250,6 +253,7 @@ export const translations = {
         },
         {
           tag: "Lyrics & Video",
+          img: "/images/lyrics.webp",
           title: "Music videos, live lyrics, and quote cards",
           summary: "Turn any song into a visual, sing-along experience.",
           points: [
@@ -259,6 +263,7 @@ export const translations = {
         },
         {
           tag: "Comfort Modes",
+          img: "/images/driving.webp",
           title: "Driving Mode, Desktop Mode, and Sleep Timer",
           summary: "Tailored layouts for the road, your desk, and bedtime.",
           points: [
@@ -582,6 +587,7 @@ export const translations = {
       items: [
         {
           tag: "Akun & Privasi",
+          img: "/images/guide-no-login.webp",
           title: "Pakai Sonora tanpa login akun Google",
           summary: "Hampir semua fitur langsung berjalan begitu aplikasi dibuka—tanpa perlu masuk akun.",
           points: [
@@ -592,6 +598,7 @@ export const translations = {
         },
         {
           tag: "Pasang & Pindah HP",
+          img: "/images/settings-backup.webp",
           title: "Cara update dan cadangkan data (.sonora)",
           summary: "Playlist dan riwayat lagumu tetap aman saat ganti versi atau ganti HP.",
           points: [
@@ -601,6 +608,7 @@ export const translations = {
         },
         {
           tag: "Musik Luring",
+          img: "/images/downloads.webp",
           title: "Simpan lagu untuk didengar tanpa internet",
           summary: "Pilih ukuran file yang hemat penyimpanan atau suara yang lebih jernih.",
           points: [
@@ -610,6 +618,7 @@ export const translations = {
         },
         {
           tag: "Lirik & Video",
+          img: "/images/lyrics.webp",
           title: "Ganti sampul ke Video Musik & buat Kartu Lirik",
           summary: "Nikmati lagu sambil melihat video musik atau menyanyi ikut lirik.",
           points: [
@@ -619,6 +628,7 @@ export const translations = {
         },
         {
           tag: "Mode Nyaman",
+          img: "/images/driving.webp",
           title: "Mode Berkendara, Mode Desktop, dan Timer Tidur",
           summary: "Tampilan khusus untuk di mobil, meja kerja, dan sebelum tidur.",
           points: [

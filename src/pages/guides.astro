@@ -5,98 +5,238 @@ import Footer from "../components/Footer.astro";
 import { translations } from "../data/i18n";
 
 const t = translations.en;
-
-const cardStyles = [
-  "bg-[var(--m3-primary-container)] text-[var(--m3-on-primary-container)] rounded-[2.25rem] rounded-tr-xl",
-  "bg-[var(--m3-surface-high)] text-[var(--m3-text)] rounded-[2.25rem] rounded-bl-xl",
-  "bg-[var(--m3-tertiary-container)] text-[var(--m3-on-tertiary-container)] rounded-[2.25rem] rounded-tl-xl",
-  "bg-[var(--m3-surface-high)] text-[var(--m3-text)] rounded-[2.25rem] rounded-br-xl",
-  "bg-[var(--m3-primary-container)] text-[var(--m3-on-primary-container)] rounded-[2.25rem] rounded-tr-xl",
-];
+const first = t.guides.items[0];
 ---
 
-<Layout title="Sonora Guides — User Walkthroughs">
+<Layout title="Sonora Guides — Interactive User Walkthroughs">
   <Navbar activePage="guides" />
 
   <main class="mx-auto max-w-6xl px-4 pt-12 pb-20 overflow-x-hidden">
-    <div class="grid gap-10 lg:grid-cols-12 items-start">
-      <!-- Left Sticky Sidebar -->
-      <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
-        <div>
-          <span
-            class="inline-block rounded-full bg-[var(--m3-primary-container)] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[var(--m3-on-primary-container)]"
-            data-i18n="guides.eyebrow"
-          >
-            {t.guides.eyebrow}
-          </span>
-          <h1 class="mt-4 font-display text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="guides.title">
-            {t.guides.title}
-          </h1>
-          <p class="mt-3 text-sm leading-relaxed text-[var(--m3-text-muted)]" data-i18n="guides.subtitle">
-            {t.guides.subtitle}
-          </p>
-        </div>
+    <!-- Top Header -->
+    <div class="mb-10 max-w-2xl">
+      <span
+        class="inline-block rounded-full bg-[var(--m3-primary-container)] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[var(--m3-on-primary-container)]"
+        data-i18n="guides.eyebrow"
+      >
+        {t.guides.eyebrow}
+      </span>
+      <h1 class="mt-4 font-display text-3xl sm:text-5xl font-bold tracking-tight" data-i18n="guides.title">
+        {t.guides.title}
+      </h1>
+      <p class="mt-3 text-sm sm:text-base leading-relaxed text-[var(--m3-text-muted)]" data-i18n="guides.subtitle">
+        {t.guides.subtitle}
+      </p>
+    </div>
 
-        <!-- M3 Connected Segmented Sidebar List -->
-        <div class="hidden lg:flex flex-col gap-1.5">
-          {t.guides.items.map((guide, idx) => (
-            <a
-              href={`#guide-${idx}`}
-              class={`flex items-center gap-3 px-4 py-3 text-xs font-bold bg-[var(--m3-surface-high)] hover:bg-[var(--m3-primary)] hover:text-[var(--m3-on-primary)] transition-colors ${
-                idx === 0
-                  ? "rounded-t-2xl rounded-b-md"
-                  : idx === t.guides.items.length - 1
-                  ? "rounded-t-md rounded-b-2xl"
-                  : "rounded-md"
-              }`}
-            >
-              <span class="opacity-65">0{idx + 1}</span>
-              <span data-i18n={`guides.items.${idx}.title`}>{guide.title}</span>
-            </a>
-          ))}
-        </div>
+    <!-- Interactive 2-Column Material You Walkthrough -->
+    <div class="grid gap-6 lg:grid-cols-12 items-stretch">
+      <!-- Left: 5 Wavy-Squircle Guide Selector Pills -->
+      <div class="lg:col-span-5 flex flex-col gap-2.5">
+        {t.guides.items.map((guide, idx) => (
+          <button
+            type="button"
+            data-guide-idx={idx}
+            class={`guide-tab-btn w-full text-left rounded-[1.5rem] px-5 py-4 transition-all cursor-pointer flex items-center gap-4 ${
+              idx === 0
+                ? "bg-[var(--m3-primary)] text-[var(--m3-on-primary)] shadow-lg"
+                : "bg-[var(--m3-surface-high)] text-[var(--m3-text)] hover:bg-[var(--m3-primary-container)]/60"
+            }`}
+          >
+            <div class="relative flex h-11 w-11 items-center justify-center shrink-0">
+              <svg
+                viewBox="0 0 200 200"
+                class="guide-tab-flower absolute h-11 w-11"
+                style={`fill: ${idx === 0 ? "var(--m3-on-primary)" : "var(--m3-primary-container)"}; opacity: ${idx === 0 ? "0.18" : "1"};`}
+              >
+                <path d="M100,8 C115,8 122,22 135,27 C148,32 162,24 172,35 C182,46 174,60 179,73 C184,86 196,92 196,105 C196,118 184,124 179,137 C174,150 182,164 172,175 C162,186 148,178 135,183 C122,188 115,196 100,196 C85,196 78,188 65,183 C52,178 38,186 28,175 C18,164 26,150 21,137 C16,124 4,118 4,105 C4,92 16,86 21,73 C26,60 18,46 28,35 C38,24 52,32 65,27 C78,22 85,8 100,8 Z" />
+              </svg>
+              <span class="relative font-display text-xs font-bold">0{idx + 1}</span>
+            </div>
+
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold uppercase tracking-wider opacity-75" data-i18n={`guides.items.${idx}.tag`}>
+                {guide.tag}
+              </div>
+              <div class="mt-0.5 font-display text-sm sm:text-base font-bold leading-snug" data-i18n={`guides.items.${idx}.title`}>
+                {guide.title}
+              </div>
+            </div>
+          </button>
+        ))}
       </div>
 
-      <!-- Right Column: Alternating Solid Tonal Cards -->
-      <div class="lg:col-span-8 space-y-6">
-        {t.guides.items.map((guide, idx) => (
-          <article id={`guide-${idx}`} class={`scroll-mt-28 p-7 sm:p-8 shadow-lg ${cardStyles[idx % cardStyles.length]}`}>
-            <div class="flex items-center justify-between gap-4">
-              <span
-                class="inline-block rounded-full bg-black/25 px-3.5 py-1 text-xs font-bold"
-                data-i18n={`guides.items.${idx}.tag`}
-              >
-                {guide.tag}
-              </span>
+      <!-- Right: Solid Tonal Guide Stage + Real App Screenshot -->
+      <div class="lg:col-span-7">
+        <div
+          class="relative overflow-hidden h-full rounded-[2.5rem] rounded-tr-xl bg-[var(--m3-primary-container)] text-[var(--m3-on-primary-container)] p-6 sm:p-8 shadow-2xl flex flex-col justify-between gap-6"
+        >
+          <!-- Decorative Rotating Flower -->
+          <svg
+            viewBox="0 0 200 200"
+            class="animate-slow-spin pointer-events-none absolute -right-16 -bottom-16 h-60 w-60 opacity-20"
+            style="fill: var(--m3-primary);"
+          >
+            <path d="M100,8 C115,8 122,22 135,27 C148,32 162,24 172,35 C182,46 174,60 179,73 C184,86 196,92 196,105 C196,118 184,124 179,137 C174,150 182,164 172,175 C162,186 148,178 135,183 C122,188 115,196 100,196 C85,196 78,188 65,183 C52,178 38,186 28,175 C18,164 26,150 21,137 C16,124 4,118 4,105 C4,92 16,86 21,73 C26,60 18,46 28,35 C38,24 52,32 65,27 C78,22 85,8 100,8 Z" />
+          </svg>
 
-              <div class="relative flex h-10 w-10 items-center justify-center shrink-0">
-                <svg viewBox="0 0 200 200" class="absolute h-10 w-10" style="fill: var(--m3-primary);">
-                  <path d="M100,8 C115,8 122,22 135,27 C148,32 162,24 172,35 C182,46 174,60 179,73 C184,86 196,92 196,105 C196,118 184,124 179,137 C174,150 182,164 172,175 C162,186 148,178 135,183 C122,188 115,196 100,196 C85,196 78,188 65,183 C52,178 38,186 28,175 C18,164 26,150 21,137 C16,124 4,118 4,105 C4,92 16,86 21,73 C26,60 18,46 28,35 C38,24 52,32 65,27 C78,22 85,8 100,8 Z" />
-                </svg>
-                <span class="relative font-display text-xs font-bold text-[var(--m3-on-primary)]">0{idx + 1}</span>
+          <div class="relative grid gap-6 md:grid-cols-12 items-center">
+            <!-- Guide Steps Column -->
+            <div class="md:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="guide-stage-tag" class="rounded-full bg-black/25 px-3.5 py-1 text-xs font-bold">
+                  {first.tag}
+                </span>
+                <!-- Mode toggle only shown on Guide #5 (Comfort Modes) -->
+                <div id="guide-mode-toggle" class="hidden inline-flex rounded-full bg-black/25 p-0.5 text-[11px] font-bold">
+                  <button type="button" data-comfort-img="/images/driving.webp" class="comfort-btn rounded-full px-2.5 py-0.5 bg-[var(--m3-primary)] text-[var(--m3-on-primary)] cursor-pointer">
+                    Driving
+                  </button>
+                  <button type="button" data-comfort-img="/images/desktop.webp" class="comfort-btn rounded-full px-2.5 py-0.5 opacity-80 cursor-pointer">
+                    Desktop
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <h2 id="guide-stage-title" class="font-display text-2xl sm:text-3xl font-bold leading-tight">
+                  {first.title}
+                </h2>
+                <p id="guide-stage-summary" class="mt-2 text-sm opacity-90 leading-relaxed">
+                  {first.summary}
+                </p>
+              </div>
+
+              <!-- Expressive Step Cards -->
+              <div id="guide-stage-steps" class="space-y-2.5 pt-1">
+                {first.points.map((pt, pIdx) => (
+                  <div class="flex items-start gap-3 rounded-2xl bg-black/25 p-3.5 text-xs sm:text-sm leading-relaxed">
+                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--m3-primary)] text-[11px] font-bold text-[var(--m3-on-primary)]">
+                      {pIdx + 1}
+                    </span>
+                    <span>{pt}</span>
+                  </div>
+                ))}
               </div>
             </div>
 
-            <h2 class="mt-4 font-display text-xl sm:text-2xl font-bold" data-i18n={`guides.items.${idx}.title`}>
-              {guide.title}
-            </h2>
-            <p class="mt-1.5 text-sm font-medium opacity-90" data-i18n={`guides.items.${idx}.summary`}>
-              {guide.summary}
-            </p>
-
-            <ul class="mt-4 space-y-2.5 border-t border-white/15 pt-4 text-sm leading-relaxed opacity-85">
-              {guide.points.map((pt, pIdx) => (
-                <li class="flex gap-3">
-                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--m3-primary)]"></span>
-                  <span data-i18n={`guides.items.${idx}.points.${pIdx}`}>{pt}</span>
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))}
+            <!-- Real Phone Screenshot Column -->
+            <div class="md:col-span-5 flex justify-center">
+              <div
+                id="guide-stage-frame"
+                class="w-[205px] sm:w-[225px] overflow-hidden rounded-[1.8rem] border-[3px] border-[var(--m3-outline)] bg-black shadow-2xl transition-all duration-300"
+              >
+                <img id="guide-stage-img" src={first.img} alt={first.title} class="w-full h-auto object-cover" />
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </main>
 
   <Footer />
+
+  <script is:inline define:vars={{ translations }}>
+    (() => {
+      let currentLang = localStorage.getItem("sonora_lang") || "en";
+      let currentIdx = 0;
+
+      const btns = document.querySelectorAll(".guide-tab-btn");
+      const tagEl = document.getElementById("guide-stage-tag");
+      const titleEl = document.getElementById("guide-stage-title");
+      const summaryEl = document.getElementById("guide-stage-summary");
+      const stepsEl = document.getElementById("guide-stage-steps");
+      const imgEl = document.getElementById("guide-stage-img");
+      const frameEl = document.getElementById("guide-stage-frame");
+      const modeToggleEl = document.getElementById("guide-mode-toggle");
+      const comfortBtns = document.querySelectorAll(".comfort-btn");
+
+      const esc = (s) =>
+        s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+      const setFrameImg = (src, isLandscape) => {
+        if (!imgEl || !frameEl) return;
+        imgEl.src = src;
+        if (isLandscape) {
+          frameEl.classList.remove("w-[205px]", "sm:w-[225px]", "rounded-[1.8rem]");
+          frameEl.classList.add("w-full", "max-w-[320px]", "rounded-2xl");
+        } else {
+          frameEl.classList.remove("w-full", "max-w-[320px]", "rounded-2xl");
+          frameEl.classList.add("w-[205px]", "sm:w-[225px]", "rounded-[1.8rem]");
+        }
+      };
+
+      const updateGuide = (idx) => {
+        currentIdx = idx;
+        const g = translations[currentLang].guides.items[idx];
+        if (tagEl) tagEl.textContent = g.tag;
+        if (titleEl) titleEl.textContent = g.title;
+        if (summaryEl) summaryEl.textContent = g.summary;
+        if (imgEl) imgEl.alt = g.title;
+        setFrameImg(g.img, false);
+
+        if (stepsEl) {
+          stepsEl.innerHTML = g.points
+            .map(
+              (pt, pIdx) => `
+                <div class="flex items-start gap-3 rounded-2xl bg-black/25 p-3.5 text-xs sm:text-sm leading-relaxed">
+                  <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--m3-primary)] text-[11px] font-bold text-[var(--m3-on-primary)]">
+                    ${pIdx + 1}
+                  </span>
+                  <span>${esc(pt)}</span>
+                </div>
+              `
+            )
+            .join("");
+        }
+
+        if (modeToggleEl) {
+          modeToggleEl.classList.toggle("hidden", idx !== 4);
+          comfortBtns.forEach((cb, ci) => {
+            cb.classList.toggle("bg-[var(--m3-primary)]", ci === 0);
+            cb.classList.toggle("text-[var(--m3-on-primary)]", ci === 0);
+            cb.classList.toggle("opacity-80", ci !== 0);
+          });
+        }
+
+        btns.forEach((btn, i) => {
+          const active = i === idx;
+          const flower = btn.querySelector(".guide-tab-flower");
+          btn.classList.toggle("bg-[var(--m3-primary)]", active);
+          btn.classList.toggle("text-[var(--m3-on-primary)]", active);
+          btn.classList.toggle("shadow-lg", active);
+          btn.classList.toggle("bg-[var(--m3-surface-high)]", !active);
+          btn.classList.toggle("text-[var(--m3-text)]", !active);
+          btn.classList.toggle("hover:bg-[var(--m3-primary-container)]/60", !active);
+          if (flower) {
+            flower.style.fill = active ? "var(--m3-on-primary)" : "var(--m3-primary-container)";
+            flower.style.opacity = active ? "0.18" : "1";
+          }
+        });
+      };
+
+      btns.forEach((btn) => {
+        btn.addEventListener("click", () => updateGuide(Number(btn.getAttribute("data-guide-idx"))));
+      });
+
+      comfortBtns.forEach((cb) => {
+        cb.addEventListener("click", () => {
+          const src = cb.getAttribute("data-comfort-img");
+          const isLand = src.includes("desktop");
+          setFrameImg(src, isLand);
+          comfortBtns.forEach((other) => {
+            const active = other === cb;
+            other.classList.toggle("bg-[var(--m3-primary)]", active);
+            other.classList.toggle("text-[var(--m3-on-primary)]", active);
+            other.classList.toggle("opacity-80", !active);
+          });
+        });
+      });
+
+      window.addEventListener("sonora:langchange", (e) => {
+        currentLang = e.detail.lang;
+        updateGuide(currentIdx);
+      });
+    })();
+  </script>
 </Layout>
