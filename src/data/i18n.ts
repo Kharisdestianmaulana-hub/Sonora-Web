@@ -280,34 +280,53 @@ export const translations = {
       subtitle:
         "Technical architecture, libraries, media pipeline, and build instructions for contributors and Android developers.",
       badges: ["Kotlin 2.x", "Jetpack Compose", "Media3 ExoPlayer", "Hilt DI", "GPLv3"],
-      sections: [
+      nodes: ["Compose UI", "ViewModel", "Media3 Engine", "APIs & Room"],
+      layers: [
         {
-          title: "UI & Design System",
-          items: [
-            "100% Jetpack Compose with Material 3 Expressive components (ExpressiveFlowerShape, squiggly progress indicators, morphing Play/Pause controls).",
-            "SharedTransitionLayout hero animations between Mini Player and Full Player.",
-            "Dynamic wallpaper color extraction, artwork seed theming, Light / Dark / AMOLED Black modes.",
+          tag: "01 • Presentation",
+          title: "UI & Jetpack Compose",
+          desc: "100% Jetpack Compose with custom Material 3 Expressive shapes, spring physics, and adaptive layouts.",
+          cards: [
+            { name: "Expressive Shapes", detail: "ExpressiveFlowerShape, wavy squircle buttons, and squiggly progress bars." },
+            { name: "Hero Transitions", detail: "SharedTransitionLayout animating artwork and controls between Mini & Full Player." },
+            { name: "Dynamic Theming", detail: "Wallpaper & artwork seed extraction with Light, Dark, and AMOLED Black modes." },
           ],
         },
         {
-          title: "Architecture & Persistence",
-          items: [
-            "MVVM + Clean Architecture with Hilt dependency injection and Kotlin Coroutines / StateFlow.",
-            "Room Database for listening history, local playlists, cached lyrics, and genre metadata.",
-            "DataStore Preferences & EncryptedSharedPreferences for settings and optional session cookies (SAPISIDHASH).",
+          tag: "02 • Architecture",
+          title: "MVVM, DI & Local Data",
+          desc: "Clean separation between UI state, domain repositories, and encrypted/local persistence.",
+          cards: [
+            { name: "MVVM + Hilt DI", detail: "Unidirectional StateFlow streams powered by Kotlin Coroutines & Hilt." },
+            { name: "Room Database", detail: "Stores listening history, local playlists, cached lyrics, and genre metadata." },
+            { name: "Preferences & Auth", detail: "DataStore + EncryptedSharedPreferences for settings and optional SAPISIDHASH cookies." },
           ],
         },
         {
-          title: "Media, Streaming & Extraction",
-          items: [
-            "AndroidX Media3 (ExoPlayer, MediaSessionService, CacheDataSource, SimpleCache) for gapless playback, Crossfade, Skip Silence, and Vibes pre-caching.",
-            "InnerTube API + NewPipeExtractor via Ktor (OkHttp) for search, audio/video stream resolution, and MusicVideoMatcher scoring.",
-            "LRCLIB API (with non-Latin iTunes fallback) for synced lyrics + iTunes Search API for hybrid genre analytics.",
+          tag: "03 • Playback",
+          title: "Media3 & Audio Effects",
+          desc: "Low-overhead background audio service with seamless transitions and Vibes video pre-caching.",
+          cards: [
+            { name: "ExoPlayer & Service", detail: "MediaSessionService + CacheDataSource for gapless playback and media notifications." },
+            { name: "DSP & Audio Tweaks", detail: "Built-in Equalizer, automatic Crossfade, Skip Silence, and 10s fade-out Sleep Timer." },
+            { name: "SimpleCache Vibes", detail: "Disk pre-caching for instant vertical Music Video swiping in Sonora Vibes." },
+          ],
+        },
+        {
+          tag: "04 • Network",
+          title: "Extraction, Lyrics & Genre",
+          desc: "Multi-source Ktor networking pipeline for streams, official MVs, synced lyrics, and genre tags.",
+          cards: [
+            { name: "InnerTube & NewPipe", detail: "Ktor (OkHttp) search, stream resolution, and MusicVideoMatcher MV scoring." },
+            { name: "LRCLIB Synced Lyrics", detail: "Multi-stage matching with iTunes international fallback for non-Latin titles." },
+            { name: "Genre Analytics", detail: "Hybrid local + iTunes Search API primaryGenreName classification for Wrapped." },
           ],
         },
       ],
       buildTitle: "Build from Source",
       buildNote: "Requires Android Studio Ladybug+ / JDK 17–25 • minSdk 26 • targetSdk 35",
+      copyBtn: "Copy",
+      copiedBtn: "Copied ✓",
       ctaRepo: "Open GitHub Repository",
       ctaChangelog: "View Changelog",
     },
@@ -645,34 +664,53 @@ export const translations = {
       subtitle:
         "Ringkasan stack teknis, arsitektur aplikasi, mesin audio, dan panduan build bagi kontributor maupun developer Android.",
       badges: ["Kotlin 2.x", "Jetpack Compose", "Media3 ExoPlayer", "Hilt DI", "GPLv3"],
-      sections: [
+      nodes: ["Compose UI", "ViewModel", "Mesin Media3", "API & Room"],
+      layers: [
         {
-          title: "UI & Sistem Desain",
-          items: [
-            "100% Jetpack Compose dengan komponen Material 3 Expressive (ExpressiveFlowerShape, squiggly progress bar, kontrol Play/Pause morphing).",
-            "Animasi hero dua arah SharedTransitionLayout antara Mini Player dan Full Player.",
-            "Ekstraksi warna wallpaper dinamis, seed color dari sampul album, serta mode Light / Dark / AMOLED Black.",
+          tag: "01 • Tampilan",
+          title: "UI & Jetpack Compose",
+          desc: "100% Jetpack Compose dengan bentuk Material 3 Expressive, fisika pegas, dan layout adaptif.",
+          cards: [
+            { name: "Bentuk Ekspresif", detail: "ExpressiveFlowerShape, tombol wavy squircle, dan progress bar bergelombang." },
+            { name: "Transisi Hero", detail: "SharedTransitionLayout untuk animasi mulus antara Mini Player & Full Player." },
+            { name: "Tema Dinamis", detail: "Ekstraksi warna wallpaper & sampul album dengan mode Light, Dark, dan AMOLED Black." },
           ],
         },
         {
-          title: "Arsitektur & Penyimpanan",
-          items: [
-            "MVVM + Clean Architecture dengan Hilt Dependency Injection serta Kotlin Coroutines / StateFlow.",
-            "Room Database untuk riwayat putar, playlist lokal, cache lirik, dan metadata genre.",
-            "DataStore Preferences & EncryptedSharedPreferences untuk pengaturan dan cookie sesi opsional (SAPISIDHASH).",
+          tag: "02 • Arsitektur",
+          title: "MVVM, DI & Data Lokal",
+          desc: "Pemisahan bersih antara state UI, repository domain, dan penyimpanan lokal terenkripsi.",
+          cards: [
+            { name: "MVVM + Hilt DI", detail: "Aliran StateFlow satu arah dengan Kotlin Coroutines & Hilt." },
+            { name: "Room Database", detail: "Menyimpan riwayat putar, playlist lokal, cache lirik, dan metadata genre." },
+            { name: "Preferensi & Sesi", detail: "DataStore + EncryptedSharedPreferences untuk pengaturan dan cookie SAPISIDHASH opsional." },
           ],
         },
         {
-          title: "Mesin Media & Ekstraksi",
-          items: [
-            "AndroidX Media3 (ExoPlayer, MediaSessionService, CacheDataSource, SimpleCache) untuk Crossfade, Skip Silence, dan pre-cache Sonora Vibes.",
-            "InnerTube API + NewPipeExtractor lewat Ktor (OkHttp) untuk pencarian, resolusi stream audio/video, dan skor MusicVideoMatcher.",
-            "LRCLIB API (dengan fallback non-Latin via iTunes) untuk lirik sinkron + iTunes Search API untuk klasifikasi genre.",
+          tag: "03 • Pemutaran",
+          title: "Media3 & Efek Audio",
+          desc: "Layanan audio latar belakang ringan dengan transisi halus dan pre-cache video Vibes.",
+          cards: [
+            { name: "ExoPlayer & Service", detail: "MediaSessionService + CacheDataSource untuk pemutaran tanpa jeda dan notifikasi media." },
+            { name: "DSP & Efek Suara", detail: "Equalizer bawaan, Crossfade otomatis, Skip Silence, dan Sleep Timer fade-out 10 detik." },
+            { name: "SimpleCache Vibes", detail: "Pre-cache disk agar swipe video musik vertikal di Sonora Vibes langsung instan." },
+          ],
+        },
+        {
+          tag: "04 • Jaringan",
+          title: "Ekstraksi, Lirik & Genre",
+          desc: "Pipeline jaringan Ktor multi-sumber untuk stream, MV resmi, lirik sinkron, dan genre.",
+          cards: [
+            { name: "InnerTube & NewPipe", detail: "Pencarian via Ktor (OkHttp), resolusi stream, dan skor kecocokan MusicVideoMatcher." },
+            { name: "Lirik Sinkron LRCLIB", detail: "Pencocokan multi-tahap dengan fallback iTunes internasional untuk judul non-Latin." },
+            { name: "Analitik Genre", detail: "Klasifikasi hybrid lokal + iTunes Search API primaryGenreName untuk Wrapped." },
           ],
         },
       ],
       buildTitle: "Build dari Source",
       buildNote: "Butuh Android Studio Ladybug+ / JDK 17–25 • minSdk 26 • targetSdk 35",
+      copyBtn: "Salin",
+      copiedBtn: "Tersalin ✓",
       ctaRepo: "Buka Repositori GitHub",
       ctaChangelog: "Lihat Changelog",
     },
