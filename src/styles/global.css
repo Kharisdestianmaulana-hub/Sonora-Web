@@ -90,6 +90,11 @@ body {
   font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
 }
 
+/* Allow grid & flex children to shrink below their content width (prevents mobile overflow) */
+.grid > * {
+  min-width: 0;
+}
+
 /* Material You subtle dot/shape pattern */
 .m3-pattern-bg {
   background-image: radial-gradient(color-mix(in srgb, var(--m3-primary) 12%, transparent) 1.5px, transparent 1.5px);
