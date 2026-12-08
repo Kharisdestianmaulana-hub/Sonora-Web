@@ -132,6 +132,47 @@ export const translations = {
         desc: "Colors shift naturally to match your wallpaper or album cover—with zero ads or clutter.",
       },
     },
+    useCases: {
+      eyebrow: "Everyday Moments",
+      title: "Fits right into your day",
+      items: [
+        {
+          title: "On the road",
+          desc: "Driving Mode gives you extra-large buttons and keeps your screen awake.",
+        },
+        {
+          title: "Offline & flights",
+          desc: "Save tracks to Downloads/Sonora so music keeps playing without signal.",
+        },
+        {
+          title: "At your desk",
+          desc: "Desktop Mode splits your screen cleanly between artwork and live lyrics.",
+        },
+        {
+          title: "Before sleep",
+          desc: "Smart Sleep Timer lowers the volume softly over 10 seconds before pausing.",
+        },
+      ],
+    },
+    trust: {
+      eyebrow: "Different & Safe",
+      title: "Built better, built transparent",
+      compareTitle: "Everyday listening vs. Sonora",
+      compareRows: [
+        { label: "Audio ads between songs", usual: "Frequent breaks", sonora: "Never" },
+        { label: "Live lyrics & quote cards", usual: "Often locked", sonora: "Included free" },
+        { label: "Save music offline", usual: "Paid plan needed", sonora: "Direct to phone" },
+        { label: "App colors & look", usual: "Fixed layout", sonora: "Follows wallpaper" },
+      ],
+      privacyBadge: "Privacy & Safety",
+      privacyTitle: "Safe to install, open to inspect",
+      privacyDesc: "No sneaky trackers, no forced Google login, and full source code available for anyone to verify.",
+      privacyPoints: [
+        "No Google account required to stream or download",
+        "Zero tracking SDKs or background ad services",
+        "100% open source on GitHub—anyone can read the code",
+      ],
+    },
     install: {
       eyebrow: "Quick Setup",
       title: "Start listening in 30 seconds",
@@ -450,6 +491,47 @@ export const translations = {
         title: "Ketuk warna untuk mencoba",
         desc: "Warna aplikasi otomatis menyesuaikan wallpaper atau sampul album—bebas iklan selamanya.",
       },
+    },
+    useCases: {
+      eyebrow: "Tiap Situasi",
+      title: "Pas menemani aktivitasmu",
+      items: [
+        {
+          title: "Saat menyetir",
+          desc: "Mode Berkendara menampilkan tombol besar agar aman dilihat sekilas.",
+        },
+        {
+          title: "Sinyal hilang",
+          desc: "Simpan lagu ke Downloads/Sonora supaya tetap jalan di pesawat atau kereta.",
+        },
+        {
+          title: "Di meja kerja",
+          desc: "Mode Desktop membagi layar untuk sampul penuh dan lirik berjalan.",
+        },
+        {
+          title: "Sebelum tidur",
+          desc: "Timer Tidur mengecilkan suara pelan selama 10 detik sebelum berhenti.",
+        },
+      ],
+    },
+    trust: {
+      eyebrow: "Beda & Aman",
+      title: "Lebih nyaman, tetap transparan",
+      compareTitle: "Aplikasi umum vs. Sonora",
+      compareRows: [
+        { label: "Iklan di tengah lagu", usual: "Sering muncul", sonora: "Bebas iklan" },
+        { label: "Lirik berjalan & kartu lirik", usual: "Sering dibatasi", sonora: "Gratis penuh" },
+        { label: "Simpan lagu luring", usual: "Perlu langganan", sonora: "Langsung ke HP" },
+        { label: "Warna tampilan", usual: "Seragam kaku", sonora: "Ikut wallpaper" },
+      ],
+      privacyBadge: "Privasi & Keamanan",
+      privacyTitle: "Aman dipasang, kodenya terbuka",
+      privacyDesc: "Tanpa pelacak tersembunyi, tanpa wajib login Google, dan seluruh kode sumbernya terbuka untuk diperiksa siapa saja.",
+      privacyPoints: [
+        "Bisa putar dan unduh lagu tanpa masuk akun Google",
+        "Nol pelacak iklan atau layanan latar yang boros baterai",
+        "100% open source di GitHub—siapa saja bisa mengecek isinya",
+      ],
     },
     install: {
       eyebrow: "Mulai Cepat",

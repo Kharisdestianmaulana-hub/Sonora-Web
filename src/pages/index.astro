@@ -349,6 +349,119 @@ const t = translations.en;
       </div>
     </section>
 
+    <!-- 3b. Everyday Use-Cases (4 Wavy Squircle Cards) -->
+    <section class="mx-auto max-w-6xl px-4 py-10 md:py-16">
+      <div class="mb-8 max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-[var(--m3-primary)]" data-i18n="useCases.eyebrow">
+          {t.useCases.eyebrow}
+        </p>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="useCases.title">
+          {t.useCases.title}
+        </h2>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {t.useCases.items.map((item, idx) => (
+          <div class="rounded-[2rem] bg-[var(--m3-surface-high)] p-6 flex flex-col gap-4 shadow-md">
+            <div class="relative flex h-12 w-12 items-center justify-center shrink-0">
+              <svg viewBox="0 0 200 200" class="absolute h-12 w-12" style="fill: var(--m3-primary-container);">
+                <path d="M100,8 C115,8 122,22 135,27 C148,32 162,24 172,35 C182,46 174,60 179,73 C184,86 196,92 196,105 C196,118 184,124 179,137 C174,150 182,164 172,175 C162,186 148,178 135,183 C122,188 115,196 100,196 C85,196 78,188 65,183 C52,178 38,186 28,175 C18,164 26,150 21,137 C16,124 4,118 4,105 C4,92 16,86 21,73 C26,60 18,46 28,35 C38,24 52,32 65,27 C78,22 85,8 100,8 Z" />
+              </svg>
+              {idx === 0 && (
+                <svg class="relative h-5 w-5 text-[var(--m3-on-primary-container)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l1.5-4.5A2 2 0 018.4 7h7.2a2 2 0 011.9 1.5L19 13m-14 0h14m-14 0v4a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-4" />
+                </svg>
+              )}
+              {idx === 1 && (
+                <svg class="relative h-5 w-5 text-[var(--m3-on-primary-container)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+                </svg>
+              )}
+              {idx === 2 && (
+                <svg class="relative h-5 w-5 text-[var(--m3-on-primary-container)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              )}
+              {idx === 3 && (
+                <svg class="relative h-5 w-5 text-[var(--m3-on-primary-container)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                </svg>
+              )}
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold" data-i18n={`useCases.items.${idx}.title`}>{item.title}</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-[var(--m3-text-muted)]" data-i18n={`useCases.items.${idx}.desc`}>{item.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 3c. Combined Comparison + Privacy & Safety (Solid Tonal 2-Column) -->
+    <section class="mx-auto max-w-6xl px-4 pb-16 md:pb-20">
+      <div class="mb-8 max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-[var(--m3-primary)]" data-i18n="trust.eyebrow">
+          {t.trust.eyebrow}
+        </p>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight" data-i18n="trust.title">
+          {t.trust.title}
+        </h2>
+      </div>
+
+      <div class="grid gap-5 lg:grid-cols-12 items-stretch">
+        <!-- Left: Honest Comparison -->
+        <div class="lg:col-span-7 rounded-[2.5rem] rounded-tl-xl bg-[var(--m3-surface-high)] p-6 sm:p-8 shadow-lg flex flex-col justify-between">
+          <h3 class="font-display text-xl font-bold mb-5" data-i18n="trust.compareTitle">{t.trust.compareTitle}</h3>
+          <div class="space-y-2.5">
+            {t.trust.compareRows.map((row, idx) => (
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl bg-[var(--m3-surface-container)] px-4 py-3.5">
+                <span class="text-sm font-semibold text-[var(--m3-text)]" data-i18n={`trust.compareRows.${idx}.label`}>{row.label}</span>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="rounded-full bg-black/25 px-3 py-1 text-xs text-[var(--m3-text-muted)] line-through decoration-1" data-i18n={`trust.compareRows.${idx}.usual`}>
+                    {row.usual}
+                  </span>
+                  <span class="rounded-full bg-[var(--m3-primary)] px-3.5 py-1 text-xs font-bold text-[var(--m3-on-primary)]" data-i18n={`trust.compareRows.${idx}.sonora`}>
+                    {row.sonora}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Right: Privacy & Safety Solid Tertiary Card -->
+        <div class="lg:col-span-5 rounded-[2.5rem] rounded-br-xl bg-[var(--m3-tertiary-container)] text-[var(--m3-on-tertiary-container)] p-7 sm:p-8 shadow-lg flex flex-col justify-between gap-6">
+          <div class="flex items-center justify-between gap-3">
+            <span class="rounded-full bg-black/25 px-3.5 py-1 text-xs font-bold" data-i18n="trust.privacyBadge">
+              {t.trust.privacyBadge}
+            </span>
+            <div class="relative flex h-11 w-11 items-center justify-center shrink-0">
+              <svg viewBox="0 0 200 200" class="absolute h-11 w-11" style="fill: var(--m3-tertiary);">
+                <path d="M100,8 C115,8 122,22 135,27 C148,32 162,24 172,35 C182,46 174,60 179,73 C184,86 196,92 196,105 C196,118 184,124 179,137 C174,150 182,164 172,175 C162,186 148,178 135,183 C122,188 115,196 100,196 C85,196 78,188 65,183 C52,178 38,186 28,175 C18,164 26,150 21,137 C16,124 4,118 4,105 C4,92 16,86 21,73 C26,60 18,46 28,35 C38,24 52,32 65,27 C78,22 85,8 100,8 Z" />
+              </svg>
+              <svg class="relative h-5 w-5 text-[var(--m3-surface)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-display text-2xl font-bold" data-i18n="trust.privacyTitle">{t.trust.privacyTitle}</h3>
+            <p class="mt-2 text-sm leading-relaxed opacity-90" data-i18n="trust.privacyDesc">{t.trust.privacyDesc}</p>
+          </div>
+
+          <ul class="space-y-2.5 border-t border-white/15 pt-4 text-sm font-medium">
+            {t.trust.privacyPoints.map((pt, idx) => (
+              <li class="flex gap-2.5">
+                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--m3-tertiary)]"></span>
+                <span data-i18n={`trust.privacyPoints.${idx}`}>{pt}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- 4. Connected M3 Expressive Stepper (Mulai Cepat) -->
     <section id="install" class="m3-pattern-bg border-y border-[var(--m3-outline)]/40 py-14 md:py-20">
       <div class="mx-auto max-w-6xl px-4">
