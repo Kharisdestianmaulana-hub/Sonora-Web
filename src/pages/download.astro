@@ -60,13 +60,28 @@ const previous = t.download.versions.slice(1);
 
           <h2 id="latest-title" class="font-display text-2xl sm:text-3xl font-bold">Sonora {latest.version}</h2>
 
-          <!-- Live GitHub Release Notes container -->
-          <div
-            id="latest-notes"
-            class="space-y-2 text-sm leading-relaxed text-[var(--m3-on-primary-container)]/90"
-            data-i18n="download.versions.0.summary"
-          >
-            {latest.summary}
+          <!-- Live GitHub Release Notes container (Collapsible) -->
+          <div class="space-y-2.5">
+            <div id="latest-notes-wrap" class="relative max-h-40 overflow-hidden transition-all duration-300">
+              <div
+                id="latest-notes"
+                class="space-y-2 text-sm leading-relaxed text-[var(--m3-on-primary-container)]/90"
+                data-i18n="download.versions.0.summary"
+              >
+                {latest.summary}
+              </div>
+              <div
+                id="latest-notes-fade"
+                class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[var(--m3-primary-container)] to-transparent hidden"
+              ></div>
+            </div>
+            <button
+              id="latest-notes-toggle"
+              type="button"
+              class="hidden inline-flex items-center gap-1.5 rounded-full bg-black/20 px-4 py-1.5 text-xs font-bold text-[var(--m3-on-primary-container)] hover:bg-black/35 transition-colors cursor-pointer"
+            >
+              Read Full Release Notes
+            </button>
           </div>
         </div>
 
@@ -239,12 +254,44 @@ const previous = t.download.versions.slice(1);
             notesEl.innerHTML = renderMarkdownNotes(lat.body);
           }
 
+          const wrapEl = document.getElementById("latest-notes-wrap");
+          const fadeEl = document.getElementById("latest-notes-fade");
+          const toggleEl = document.getElementById("latest-notes-toggle");
+          if (wrapEl && fadeEl && toggleEl) {
+            const lang = localStorage.getItem("sonora_lang") || "en";
+            const expandTxt = lang === "id" ? "Lihat Catatan Rilis Lengkap" : "Read Full Release Notes";
+            const collapseTxt = lang === "id" ? "Sembunyikan" : "Show Less";
+            let expanded = false;
+
+            const syncLatestCollapse = () => {
+              const needsCollapse = wrapEl.scrollHeight > wrapEl.clientHeight + 16;
+              if (needsCollapse || expanded) {
+                toggleEl.classList.remove("hidden");
+                fadeEl.classList.toggle("hidden", expanded);
+                toggleEl.textContent = expanded ? collapseTxt : expandTxt;
+              } else {
+                toggleEl.classList.add("hidden");
+                fadeEl.classList.add("hidden");
+              }
+            };
+
+            requestAnimationFrame(syncLatestCollapse);
+            toggleEl.addEventListener("click", () => {
+              expanded = !expanded;
+              wrapEl.classList.toggle("max-h-40", !expanded);
+              wrapEl.classList.toggle("max-h-none", expanded);
+              syncLatestCollapse();
+            });
+          }
+
           // Update Previous Releases
           const prevList = document.getElementById("previous-releases-list");
           const prevItems = releases.slice(1);
           if (prevList && prevItems.length > 0) {
             const lang = localStorage.getItem("sonora_lang") || "en";
             const btnText = lang === "id" ? "Unduh di GitHub" : "Download from GitHub";
+            const moreText = lang === "id" ? "Lihat Selengkapnya" : "Read More";
+            const lessText = lang === "id" ? "Sembunyikan" : "Show Less";
             prevList.innerHTML = prevItems
               .map((ver, idx) => {
                 const vApk = (ver.assets || []).find((a) => a.name && a.name.endsWith(".apk"));
@@ -268,8 +315,16 @@ const previous = t.download.versions.slice(1);
                         <span class="text-xs text-[var(--m3-text-muted)]">${esc(vDate)}</span>
                         <span class="rounded-full bg-[var(--m3-surface-container)] px-3 py-0.5 text-[11px] font-semibold text-[var(--m3-text)]">${esc(apkChip)}</span>
                       </div>
-                      <div class="space-y-1.5 text-sm leading-relaxed text-[var(--m3-text-muted)]">
-                        ${renderMarkdownNotes(ver.body || "")}
+                      <div class="space-y-2">
+                        <div class="prev-notes-wrap relative max-h-28 overflow-hidden transition-all duration-300">
+                          <div class="space-y-1.5 text-sm leading-relaxed text-[var(--m3-text-muted)]">
+                            ${renderMarkdownNotes(ver.body || "")}
+                          </div>
+                          <div class="prev-notes-fade pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[var(--m3-surface-high)] to-transparent hidden"></div>
+                        </div>
+                        <button type="button" class="prev-notes-toggle hidden inline-flex items-center rounded-full border border-[var(--m3-outline)]/60 bg-[var(--m3-surface-container)] px-3.5 py-1 text-[11px] font-bold text-[var(--m3-text)] hover:border-[var(--m3-primary)] hover:text-[var(--m3-primary)] transition-colors cursor-pointer">
+                          ${moreText}
+                        </button>
                       </div>
                     </div>
                     <a
@@ -284,6 +339,35 @@ const previous = t.download.versions.slice(1);
                 `;
               })
               .join("");
+
+            requestAnimationFrame(() => {
+              prevList.querySelectorAll(".prev-notes-wrap").forEach((wrap) => {
+                const container = wrap.parentElement;
+                const fade = wrap.querySelector(".prev-notes-fade");
+                const toggle = container ? container.querySelector(".prev-notes-toggle") : null;
+                if (!fade || !toggle) return;
+
+                let isOpen = false;
+                const sync = () => {
+                  const overflow = wrap.scrollHeight > wrap.clientHeight + 16;
+                  if (overflow || isOpen) {
+                    toggle.classList.remove("hidden");
+                    fade.classList.toggle("hidden", isOpen);
+                    toggle.textContent = isOpen ? lessText : moreText;
+                  } else {
+                    toggle.classList.add("hidden");
+                    fade.classList.add("hidden");
+                  }
+                };
+                sync();
+                toggle.addEventListener("click", () => {
+                  isOpen = !isOpen;
+                  wrap.classList.toggle("max-h-28", !isOpen);
+                  wrap.classList.toggle("max-h-none", isOpen);
+                  sync();
+                });
+              });
+            });
           }
         })
         .catch(() => {});
