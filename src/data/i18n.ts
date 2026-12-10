@@ -19,12 +19,12 @@ export const translations = {
       },
     },
     banner: {
-      cta: "Download v1.2.0 →",
+      cta: "Download v1.3.0 →",
       text: "Latest Sonora version available",
       textMobile: "New release out",
     },
     hero: {
-      badge: "Version 1.2.0 • Material You Design",
+      badge: "Version 1.3.0 • Material You Design",
       titleLine1: "Music that",
       titleAccent: "feels alive.",
       subtitle:
@@ -209,7 +209,7 @@ export const translations = {
       ],
     },
     outro: {
-      title: "Sonora v1.2.0",
+      title: "Sonora v1.3.0",
       subtitle: "Lightweight Material You Music Player for Android",
       primary: "Download App (APK)",
       secondary: "Read User Guides",
@@ -403,12 +403,12 @@ export const translations = {
       },
     },
     banner: {
-      cta: "Unduh v1.2.0 →",
+      cta: "Unduh v1.3.0 →",
       text: "Versi Sonora terbaru tersedia",
       textMobile: "Versi baru rilis",
     },
     hero: {
-      badge: "Versi 1.2.0 • Desain Material You",
+      badge: "Versi 1.3.0 • Desain Material You",
       titleLine1: "Pemutar musik yang",
       titleAccent: "terasa hidup.",
       subtitle:
@@ -593,7 +593,7 @@ export const translations = {
       ],
     },
     outro: {
-      title: "Sonora v1.2.0",
+      title: "Sonora v1.3.0",
       subtitle: "Pemutar Musik Material You yang Ringan untuk Android",
       primary: "Unduh Aplikasi (APK)",
       secondary: "Baca Panduan",

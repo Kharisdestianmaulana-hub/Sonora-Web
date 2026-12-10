@@ -109,10 +109,27 @@ const {
         let currentLang = localStorage.getItem("sonora_lang") || "en";
         let latestTag = sessionStorage.getItem("sonora_latest_tag") || "";
 
-        const updateBannerTag = () => {
+        const updateLiveVersionLabels = () => {
+          if (!latestTag) return;
+          const cleanVer = latestTag.replace(/^v/i, "");
           const bannerCta = document.getElementById("banner-cta-link");
-          if (bannerCta && latestTag) {
+          if (bannerCta) {
             bannerCta.textContent = currentLang === "id" ? `Unduh ${latestTag} →` : `Download ${latestTag} →`;
+          }
+          const heroBadge = document.querySelector('[data-i18n="hero.badge"]');
+          if (heroBadge) {
+            heroBadge.textContent =
+              currentLang === "id"
+                ? `Versi ${cleanVer} • Desain Material You`
+                : `Version ${cleanVer} • Material You Design`;
+          }
+          const heroCta = document.querySelector('[data-i18n="hero.cta"]');
+          if (heroCta) {
+            heroCta.textContent = currentLang === "id" ? `Unduh ${latestTag} →` : `Download ${latestTag} →`;
+          }
+          const outroTitle = document.querySelector('[data-i18n="outro.title"]');
+          if (outroTitle) {
+            outroTitle.textContent = `Sonora ${latestTag}`;
           }
         };
 
@@ -128,7 +145,7 @@ const {
           if (langBtn) {
             langBtn.textContent = lang === "en" ? "EN • ID" : "ID • EN";
           }
-          updateBannerTag();
+          updateLiveVersionLabels();
           window.dispatchEvent(new CustomEvent("sonora:langchange", { detail: { lang } }));
         };
 
@@ -139,7 +156,7 @@ const {
           });
         }
 
-        // Fetch latest release tag for banner (via Cloudflare /api/releases proxy first, fallback to GitHub)
+        // Fetch latest release tag for banner, hero & CTA (via Cloudflare /api/releases proxy first, fallback to GitHub)
         if (!latestTag) {
           fetch("/api/releases")
             .then((r) => (r.ok ? r.json() : Promise.reject()))
@@ -153,7 +170,7 @@ const {
               if (data && data.tag_name) {
                 latestTag = data.tag_name;
                 sessionStorage.setItem("sonora_latest_tag", latestTag);
-                updateBannerTag();
+                updateLiveVersionLabels();
               }
             })
             .catch(() => {});
