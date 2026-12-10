@@ -1,0 +1,398 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+
+interface HelpCard {
+  id: string;
+  num: string;
+  category: "playback" | "local" | "updates";
+  catLabel: { en: string; id: string };
+  title: { en: string; id: string };
+  answer: { en: string; id: string };
+  steps: { en: string[]; id: string[] };
+}
+
+const helpCards: HelpCard[] = [
+  {
+    id: "slow-network",
+    num: "01",
+    category: "playback",
+    catLabel: { en: "Playback & Network", id: "Pemutaran & Jaringan" },
+    title: {
+      en: "Songs take time to start or buffer on mobile data",
+      id: "Lagu terasa lama mulai atau buffering di kuota seluler",
+    },
+    answer: {
+      en: "Sonora adjusts streaming behavior automatically based on your connection and Playback Network Mode.",
+      id: "Sonora menyesuaikan cara streaming otomatis berdasarkan koneksi Wi-Fi/seluler dan Mode Pemutaran di Pengaturan.",
+    },
+    steps: {
+      en: [
+        "Open Settings → Audio & Playback → Playback & Network Mode.",
+        "Choose Auto (Wi-Fi) for instant 256 KB pre-buffering on Wi-Fi and lighter audio on cellular.",
+        "If you have fast unlimited cellular data and want instant start everywhere, switch to Instant.",
+      ],
+      id: [
+        "Buka Settings → Audio & Pemutaran → Mode Pemutaran & Jaringan.",
+        "Pilih Otomatis agar pre-buffer 256 KB instan aktif di Wi-Fi dan hemat kuota otomatis di seluler.",
+        "Jika kuota selulermu cepat & lega dan ingin tetap instan di mana saja, pilih Instan.",
+      ],
+    },
+  },
+  {
+    id: "auto-update-install",
+    num: "02",
+    category: "updates",
+    catLabel: { en: "Updates & Install", id: "Pembaruan & Pasang APK" },
+    title: {
+      en: "In-app updater downloaded the APK but installation did not start",
+      id: "Update otomatis selesai mengunduh APK tapi gagal memasang",
+    },
+    answer: {
+      en: "Android requires explicit permission once before an app can launch the system package installer.",
+      id: "Android mewajibkan izin satu kali terlebih dahulu agar aplikasi boleh memicu pemasangan APK pembaruan.",
+    },
+    steps: {
+      en: [
+        "When prompted, tap Settings and turn on Allow from this source for Sonora.",
+        "Return to Sonora and tap Install Now in the update dialog.",
+        "Keep Auto Update Check enabled in Settings if you want background update notifications every 6 hours.",
+      ],
+      id: [
+        "Saat muncul dialog izin, ketuk Pengaturan lalu aktifkan Izinkan dari sumber ini untuk Sonora.",
+        "Kembali ke Sonora lalu ketuk Pasang Sekarang pada dialog pembaruan.",
+        "Aktifkan Cek Pembaruan Otomatis di Settings jika ingin menerima notifikasi rilis baru tiap 6 jam.",
+      ],
+    },
+  },
+  {
+    id: "local-music-missing",
+    num: "03",
+    category: "local",
+    catLabel: { en: "Local Music & Lyrics", id: "Musik Lokal & Lirik" },
+    title: {
+      en: "How to scan on-device MP3/FLAC tracks without WhatsApp voice notes",
+      id: "Cara memindai lagu MP3/FLAC di HP tanpa audio WhatsApp ikut masuk",
+    },
+    answer: {
+      en: "Sonora scans MediaStore music files over 30 seconds and filters out WhatsApp, Telegram, and call recording folders automatically.",
+      id: "Sonora memindai file musik MediaStore berdurasi minimal 30 detik dan otomatis mengecualikan folder WhatsApp, Telegram, serta rekaman telepon.",
+    },
+    steps: {
+      en: [
+        "Open Library → Lokal tab and grant Read Media Audio permission.",
+        "Make sure your music files are stored in Music/ or Downloads/ (outside WhatsApp folders).",
+        "Tap Scan (Pindai) anytime you add new MP3, M4A, or FLAC files to your phone.",
+      ],
+      id: [
+        "Buka tab Library → Lokal lalu izinkan akses baca audio.",
+        "Pastikan file musik tersimpan di folder Music/ atau Downloads/ (di luar folder WhatsApp/Recordings).",
+        "Ketuk tombol Pindai kapan saja setelah kamu menambahkan lagu baru ke penyimpanan HP.",
+      ],
+    },
+  },
+  {
+    id: "lyrics-timing",
+    num: "04",
+    category: "local",
+    catLabel: { en: "Local Music & Lyrics", id: "Musik Lokal & Lirik" },
+    title: {
+      en: "Synced lyrics are slightly ahead or behind the vocals",
+      id: "Lirik berjalan terasa terlalu cepat atau terlambat dari vokal",
+    },
+    answer: {
+      en: "You can shift lyrics timing in 0.5-second increments without reloading the song.",
+      id: "Kamu bisa menggeser timing lirik per 0,5 detik langsung tanpa mengulang lagu.",
+    },
+    steps: {
+      en: [
+        "Open Settings → Audio & Playback → Lyrics Timing Offset.",
+        "Tap +0.5s if lyrics appear too late, or -0.5s if they appear too early.",
+        "Tap Reset anytime to return to 0.0s.",
+      ],
+      id: [
+        "Buka Settings → Audio & Pemutaran → Offset Timing Lirik.",
+        "Ketuk +0.5d jika lirik muncul terlambat, atau -0.5d jika lirik muncul terlalu cepat.",
+        "Ketuk Reset kapan saja untuk kembali ke 0.0d.",
+      ],
+    },
+  },
+  {
+    id: "backup-restore",
+    num: "05",
+    category: "updates",
+    catLabel: { en: "Updates & Backup", id: "Update & Cadangan" },
+    title: {
+      en: "How to move playlists, liked songs, and history to a new phone",
+      id: "Cara memindahkan playlist, lagu disukai, dan riwayat ke HP baru",
+    },
+    answer: {
+      en: "Use Sonora's offline .sonora backup file—it saves your library and theme without storing any login password.",
+      id: "Gunakan file cadangan .sonora—menyimpan playlist, lagu disukai, riwayat, dan tema tanpa menyimpan kata sandi akun.",
+    },
+    steps: {
+      en: [
+        "On your old phone, open Settings → Backup & Restore → Create Backup (.sonora).",
+        "Transfer the .sonora file to your new phone.",
+        "On the new phone, restore it from Settings or directly during Onboarding.",
+      ],
+      id: [
+        "Di HP lama, buka Settings → Backup & Pulihkan → Buat Backup (.sonora).",
+        "Pindahkan file .sonora tersebut ke HP baru.",
+        "Di HP baru, pulihkan lewat Settings atau langsung di halaman Onboarding.",
+      ],
+    },
+  },
+  {
+    id: "share-links",
+    num: "06",
+    category: "playback",
+    catLabel: { en: "Playback & Network", id: "Pemutaran & Jaringan" },
+    title: {
+      en: "How to open YouTube or Spotify links directly in Sonora",
+      id: "Cara membuka link lagu/playlist YouTube atau Spotify langsung di Sonora",
+    },
+    answer: {
+      en: "Sonora v1.3.0 registers in the Android Share sheet for YouTube, YouTube Music, and Spotify URLs.",
+      id: "Sonora v1.3.0 mendukung Share to Sonora langsung dari menu Bagikan Android untuk link YouTube, YT Music, dan Spotify.",
+    },
+    steps: {
+      en: [
+        "In YouTube, YouTube Music, or Spotify, tap Share on any song or playlist.",
+        "Select Sonora from the Android Share sheet.",
+        "Songs start playing right away; Spotify playlists are imported straight into your Library.",
+      ],
+      id: [
+        "Di YouTube, YouTube Music, atau Spotify, ketuk Bagikan (Share) pada lagu atau playlist.",
+        "Pilih Sonora dari menu Share Android.",
+        "Lagu langsung diputar, sedangkan playlist Spotify langsung diimpor ke Library.",
+      ],
+    },
+  },
+];
+---
+
+<Layout title="Help & Troubleshooting — Sonora">
+  <Navbar activePage="help" />
+
+  <main class="mx-auto max-w-6xl px-4 pt-12 pb-20 overflow-x-hidden space-y-10">
+    <!-- Header -->
+    <div class="max-w-2xl">
+      <span
+        class="inline-block rounded-full bg-[var(--m3-primary-container)] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[var(--m3-on-primary-container)]"
+        data-help-i18n="eyebrow"
+      >
+        HELP CENTER
+      </span>
+      <h1 class="mt-4 font-display text-3xl sm:text-5xl font-bold tracking-tight" data-help-i18n="title">
+        Help &amp; Troubleshooting
+      </h1>
+      <p class="mt-3 text-sm sm:text-base leading-relaxed text-[var(--m3-text-muted)]" data-help-i18n="subtitle">
+        Quick fixes for playback speed, local music scanning, synced lyrics, updates, and backups.
+      </p>
+    </div>
+
+    <!-- Search & Connected Filter Pills -->
+    <div class="space-y-4">
+      <div class="relative max-w-xl">
+        <svg
+          class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--m3-text-muted)]"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2.2"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+        </svg>
+        <input
+          id="help-search-input"
+          type="search"
+          placeholder="Search issues (e.g. update, lyrics, local, Wi-Fi)..."
+          class="w-full rounded-full border border-[var(--m3-outline)]/70 bg-[var(--m3-surface-container)] py-3 pl-11 pr-5 text-sm text-[var(--m3-text)] placeholder:text-[var(--m3-text-muted)] focus:border-[var(--m3-primary)] focus:outline-none"
+        />
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Help Categories">
+        <button type="button" data-cat="all" class="help-filter-btn rounded-l-full rounded-r-lg bg-[var(--m3-primary)] px-4 py-2 text-xs sm:text-sm font-bold text-[var(--m3-on-primary)] cursor-pointer" data-help-i18n="catAll">
+          All
+        </button>
+        <button type="button" data-cat="playback" class="help-filter-btn rounded-lg bg-[var(--m3-surface-high)] px-4 py-2 text-xs sm:text-sm font-semibold text-[var(--m3-text-muted)] hover:text-[var(--m3-text)] cursor-pointer" data-help-i18n="catPlayback">
+          Playback &amp; Network
+        </button>
+        <button type="button" data-cat="local" class="help-filter-btn rounded-lg bg-[var(--m3-surface-high)] px-4 py-2 text-xs sm:text-sm font-semibold text-[var(--m3-text-muted)] hover:text-[var(--m3-text)] cursor-pointer" data-help-i18n="catLocal">
+          Local &amp; Lyrics
+        </button>
+        <button type="button" data-cat="updates" class="help-filter-btn rounded-r-full rounded-l-lg bg-[var(--m3-surface-high)] px-4 py-2 text-xs sm:text-sm font-semibold text-[var(--m3-text-muted)] hover:text-[var(--m3-text)] cursor-pointer" data-help-i18n="catUpdates">
+          Updates &amp; Backup
+        </button>
+      </div>
+    </div>
+
+    <!-- Troubleshooting Grid -->
+    <div id="help-grid" class="grid gap-4 md:grid-cols-2">
+      {helpCards.map((card) => (
+        <article
+          class="help-card rounded-[2rem] border border-[var(--m3-outline)]/60 bg-[var(--m3-surface-high)] p-6 sm:p-7 flex flex-col gap-4 shadow-md"
+          data-category={card.category}
+          data-search-en={`${card.title.en} ${card.answer.en} ${card.steps.en.join(" ")}`.toLowerCase()}
+          data-search-id={`${card.title.id} ${card.answer.id} ${card.steps.id.join(" ")}`.toLowerCase()}
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span
+              class="rounded-full bg-[var(--m3-primary-container)] px-3 py-1 text-[11px] font-bold text-[var(--m3-on-primary-container)]"
+              data-en={card.catLabel.en}
+              data-id={card.catLabel.id}
+            >
+              {card.catLabel.en}
+            </span>
+            <span class="font-display text-xs font-bold text-[var(--m3-text-muted)]">{card.num}</span>
+          </div>
+
+          <div>
+            <h2 class="font-display text-lg sm:text-xl font-bold leading-snug" data-en={card.title.en} data-id={card.title.id}>
+              {card.title.en}
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--m3-text-muted)]" data-en={card.answer.en} data-id={card.answer.id}>
+              {card.answer.en}
+            </p>
+          </div>
+
+          <ul class="space-y-2 border-t border-white/10 pt-3 text-sm text-[var(--m3-text)]/90">
+            {card.steps.en.map((step, sIdx) => (
+              <li class="flex gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--m3-primary)]"></span>
+                <span data-en={step} data-id={card.steps.id[sIdx]}>{step}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <div
+      id="help-empty"
+      class="hidden rounded-[2rem] border border-[var(--m3-outline)]/60 bg-[var(--m3-surface-container)] p-8 text-center text-sm text-[var(--m3-text-muted)]"
+      data-help-i18n="noResults"
+    >
+      No matching troubleshooting article found. Try another keyword or open a GitHub Issue below.
+    </div>
+
+    <!-- Still Need Help CTA -->
+    <section class="rounded-[2rem] bg-[var(--m3-tertiary-container)] text-[var(--m3-on-tertiary-container)] p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-lg">
+      <div class="space-y-1.5 max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-wider opacity-85" data-help-i18n="ctaBadge">
+          STILL NEED HELP?
+        </span>
+        <h2 class="font-display text-2xl font-bold" data-help-i18n="ctaTitle">
+          Report a bug or ask on GitHub
+        </h2>
+        <p class="text-sm opacity-90" data-help-i18n="ctaDesc">
+          You can copy redacted diagnostic logs from Settings → Local Diagnostic Logs and attach them to your GitHub Issue.
+        </p>
+      </div>
+      <a
+        href="https://github.com/Kharisdestianmaulana-hub/Sonora/issues"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 self-start md:self-center rounded-full bg-[var(--m3-tertiary)] px-6 py-3 text-xs sm:text-sm font-bold text-[var(--m3-surface)] hover:opacity-90 transition-opacity"
+        data-help-i18n="ctaBtn"
+      >
+        Open GitHub Issues ↗
+      </a>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script is:inline>
+    (() => {
+      const copy = {
+        en: {
+          eyebrow: "HELP CENTER",
+          title: "Help & Troubleshooting",
+          subtitle: "Quick fixes for playback speed, local music scanning, synced lyrics, updates, and backups.",
+          placeholder: "Search issues (e.g. update, lyrics, local, Wi-Fi)...",
+          catAll: "All",
+          catPlayback: "Playback & Network",
+          catLocal: "Local & Lyrics",
+          catUpdates: "Updates & Backup",
+          noResults: "No matching troubleshooting article found. Try another keyword or open a GitHub Issue below.",
+          ctaBadge: "STILL NEED HELP?",
+          ctaTitle: "Report a bug or ask on GitHub",
+          ctaDesc: "You can copy redacted diagnostic logs from Settings → Local Diagnostic Logs and attach them to your GitHub Issue.",
+          ctaBtn: "Open GitHub Issues ↗",
+        },
+        id: {
+          eyebrow: "PUSAT BANTUAN",
+          title: "Bantuan & Pemecahan Masalah",
+          subtitle: "Solusi cepat untuk kecepatan putar, pemindaian musik lokal, lirik sinkron, update, dan cadangan .sonora.",
+          placeholder: "Cari kendala (mis. update, lirik, lokal, Wi-Fi)...",
+          catAll: "Semua",
+          catPlayback: "Pemutaran & Jaringan",
+          catLocal: "Musik Lokal & Lirik",
+          catUpdates: "Update & Backup",
+          noResults: "Tidak ada panduan masalah yang cocok. Coba kata kunci lain atau buka GitHub Issues di bawah.",
+          ctaBadge: "MASIH BUTUH BANTUAN?",
+          ctaTitle: "Laporkan bug atau tanya di GitHub",
+          ctaDesc: "Kamu bisa menyalin log aman (redacted) lewat Settings → Log Diagnostik Lokal lalu melampirkannya ke GitHub Issues.",
+          ctaBtn: "Buka GitHub Issues ↗",
+        },
+      };
+
+      let activeCat = "all";
+      const searchEl = document.getElementById("help-search-input");
+      const emptyEl = document.getElementById("help-empty");
+
+      const filterCards = () => {
+        const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
+        let shown = 0;
+        document.querySelectorAll(".help-card").forEach((card) => {
+          const catMatch = activeCat === "all" || card.getAttribute("data-category") === activeCat;
+          const haystack = `${card.getAttribute("data-search-en") || ""} ${card.getAttribute("data-search-id") || ""}`;
+          const qMatch = !q || haystack.includes(q);
+          const visible = catMatch && qMatch;
+          card.classList.toggle("hidden", !visible);
+          if (visible) shown++;
+        });
+        if (emptyEl) emptyEl.classList.toggle("hidden", shown > 0);
+      };
+
+      const applyLang = (lang) => {
+        const l = lang === "id" ? "id" : "en";
+        const dict = copy[l];
+        document.querySelectorAll("[data-help-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-help-i18n");
+          if (k && dict[k]) el.textContent = dict[k];
+        });
+        document.querySelectorAll("[data-en][data-id]").forEach((el) => {
+          el.textContent = el.getAttribute(`data-${l}`) || "";
+        });
+        if (searchEl) searchEl.placeholder = dict.placeholder;
+      };
+
+      document.querySelectorAll(".help-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.getAttribute("data-cat") || "all";
+          document.querySelectorAll(".help-filter-btn").forEach((b) => {
+            const sel = b === btn;
+            b.classList.toggle("bg-[var(--m3-primary)]", sel);
+            b.classList.toggle("text-[var(--m3-on-primary)]", sel);
+            b.classList.toggle("font-bold", sel);
+            b.classList.toggle("bg-[var(--m3-surface-high)]", !sel);
+            b.classList.toggle("text-[var(--m3-text-muted)]", !sel);
+            b.classList.toggle("font-semibold", !sel);
+          });
+          filterCards();
+        });
+      });
+
+      if (searchEl) {
+        searchEl.addEventListener("input", filterCards);
+      }
+
+      applyLang(localStorage.getItem("sonora_lang") || "en");
+      window.addEventListener("sonora:langchange", (e) => applyLang(e?.detail?.lang || "en"));
+    })();
+  </script>
+</Layout>

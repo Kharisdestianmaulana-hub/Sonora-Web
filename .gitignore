@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Local AI tracking files (never push)
+GEMINI.md
+PROJECT_MAP.md
+UPDATES.md

@@ -56,6 +56,7 @@ const previous = t.download.versions.slice(1);
             <span id="latest-apk-info" class="rounded-full bg-black/25 px-3 py-1 text-xs font-semibold text-[var(--m3-on-primary-container)]">
               {latest.apk}
             </span>
+            <span id="latest-dl-count" class="hidden rounded-full bg-black/25 px-3 py-1 text-xs font-bold text-[var(--m3-on-primary-container)]"></span>
           </div>
 
           <h2 id="latest-title" class="font-display text-2xl sm:text-3xl font-bold">Sonora {latest.version}</h2>
@@ -107,6 +108,13 @@ const previous = t.download.versions.slice(1);
           >
             {t.download.githubBtn}
           </a>
+
+          <a
+            href="/changelog"
+            class="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3 text-xs sm:text-sm font-semibold text-[var(--m3-on-primary-container)] hover:bg-black/20 transition-colors"
+          >
+            Full Changelog →
+          </a>
         </div>
       </div>
     </section>
@@ -155,7 +163,7 @@ const previous = t.download.versions.slice(1);
     </section>
 
     <!-- Previous Releases -->
-    <section>
+    <section id="previous-versions" class="scroll-mt-28">
       <h2 class="font-display text-2xl font-bold mb-6" data-i18n="download.archiveTitle">
         {t.download.archiveTitle}
       </h2>
@@ -293,15 +301,23 @@ const previous = t.download.versions.slice(1);
 
           const metaEl = document.getElementById("latest-meta");
           const apkInfoEl = document.getElementById("latest-apk-info");
+          const dlCountEl = document.getElementById("latest-dl-count");
           const titleEl = document.getElementById("latest-title");
           const notesEl = document.getElementById("latest-notes");
           const dlLinkEl = document.getElementById("latest-download-url");
           const dlLabelEl = document.getElementById("latest-btn-label");
           const tagUrlEl = document.getElementById("latest-tag-url");
 
+          const langNow = localStorage.getItem("sonora_lang") || "en";
+          const dlWord = langNow === "id" ? "unduhan" : "downloads";
+
           if (metaEl) metaEl.textContent = `${lat.tag_name} • ${dateStr}`;
           if (titleEl) titleEl.textContent = lat.name || `Sonora ${lat.tag_name}`;
           if (apk && apkInfoEl) apkInfoEl.textContent = `${apk.name} • ${formatMB(apk.size)}`;
+          if (apk && dlCountEl && typeof apk.download_count === "number") {
+            dlCountEl.textContent = `${apk.download_count.toLocaleString()} ${dlWord}`;
+            dlCountEl.classList.remove("hidden");
+          }
           if (apk && dlLinkEl) dlLinkEl.href = apk.browser_download_url;
           if (apk && dlLabelEl) {
             const lang = localStorage.getItem("sonora_lang") || "en";
@@ -364,6 +380,9 @@ const previous = t.download.versions.slice(1);
                     ? "rounded-t-lg rounded-b-[1.75rem]"
                     : "rounded-lg";
                 const apkChip = vApk ? `${vApk.name} • ${formatMB(vApk.size)}` : ver.tag_name;
+                const vDlCount = vApk && typeof vApk.download_count === "number"
+                  ? `${vApk.download_count.toLocaleString()} ${lang === "id" ? "unduhan" : "downloads"}`
+                  : "";
                 const dlHref = vApk ? vApk.browser_download_url : ver.html_url;
 
                 return `
@@ -373,6 +392,7 @@ const previous = t.download.versions.slice(1);
                         <span class="rounded-full bg-[var(--m3-primary-container)] px-3 py-0.5 font-display text-sm font-bold text-[var(--m3-on-primary-container)]">${esc(ver.tag_name)}</span>
                         <span class="text-xs text-[var(--m3-text-muted)]">${esc(vDate)}</span>
                         <span class="rounded-full bg-[var(--m3-surface-container)] px-3 py-0.5 text-[11px] font-semibold text-[var(--m3-text)]">${esc(apkChip)}</span>
+                        ${vDlCount ? `<span class="rounded-full bg-[var(--m3-tertiary-container)] px-3 py-0.5 text-[11px] font-bold text-[var(--m3-on-tertiary-container)]">${esc(vDlCount)}</span>` : ""}
                       </div>
                       <div class="space-y-2">
                         <div class="prev-notes-wrap relative max-h-28 overflow-hidden transition-all duration-300">

@@ -108,24 +108,41 @@ const {
         const langBtn = document.getElementById("lang-toggle");
         let currentLang = localStorage.getItem("sonora_lang") || "en";
         let latestTag = sessionStorage.getItem("sonora_latest_tag") || "";
+        let totalDownloads = sessionStorage.getItem("sonora_total_downloads") || "";
+        let latestApkMb = sessionStorage.getItem("sonora_latest_apk_mb") || "";
 
         const updateLiveVersionLabels = () => {
+          const isId = currentLang === "id";
+          const prevLink = document.getElementById("hero-prev-versions-link");
+          if (prevLink) {
+            prevLink.textContent = isId ? "Cari versi sebelumnya? →" : "Looking for previous versions? →";
+          }
+          const dlWrap = document.getElementById("hero-total-downloads");
+          const dlText = document.getElementById("hero-total-downloads-text");
+          if (dlWrap && dlText && totalDownloads) {
+            const formatted = Number(totalDownloads).toLocaleString();
+            dlText.textContent = isId ? `${formatted} Total Unduhan` : `${formatted} Total Downloads`;
+            dlWrap.classList.remove("hidden");
+          }
+          const chip2 = document.querySelector('[data-i18n="hero.chip2"]');
+          if (chip2 && latestApkMb) {
+            chip2.textContent = isId ? `Aplikasi ${latestApkMb} MB` : `${latestApkMb} MB App`;
+          }
           if (!latestTag) return;
           const cleanVer = latestTag.replace(/^v/i, "");
           const bannerCta = document.getElementById("banner-cta-link");
           if (bannerCta) {
-            bannerCta.textContent = currentLang === "id" ? `Unduh ${latestTag} →` : `Download ${latestTag} →`;
+            bannerCta.textContent = isId ? `Unduh ${latestTag} →` : `Download ${latestTag} →`;
           }
           const heroBadge = document.querySelector('[data-i18n="hero.badge"]');
           if (heroBadge) {
-            heroBadge.textContent =
-              currentLang === "id"
-                ? `Versi ${cleanVer} • Desain Material You`
-                : `Version ${cleanVer} • Material You Design`;
+            heroBadge.textContent = isId
+              ? `Versi ${cleanVer} • Desain Material You`
+              : `Version ${cleanVer} • Material You Design`;
           }
           const heroCta = document.querySelector('[data-i18n="hero.cta"]');
           if (heroCta) {
-            heroCta.textContent = currentLang === "id" ? `Unduh ${latestTag} →` : `Download ${latestTag} →`;
+            heroCta.textContent = isId ? `Unduh ${latestTag} →` : `Download ${latestTag} →`;
           }
           const outroTitle = document.querySelector('[data-i18n="outro.title"]');
           if (outroTitle) {
@@ -156,22 +173,38 @@ const {
           });
         }
 
-        // Fetch latest release tag for banner, hero & CTA (via Cloudflare /api/releases proxy first, fallback to GitHub)
-        if (!latestTag) {
+        // Fetch releases metadata (latest tag, APK size, total downloads)
+        if (!latestTag || !totalDownloads) {
           fetch("/api/releases")
             .then((r) => (r.ok ? r.json() : Promise.reject()))
-            .then((list) => (Array.isArray(list) && list[0] ? list[0] : null))
             .catch(() =>
-              fetch("https://api.github.com/repos/Kharisdestianmaulana-hub/Sonora/releases/latest").then((r) =>
+              fetch("https://api.github.com/repos/Kharisdestianmaulana-hub/Sonora/releases").then((r) =>
                 r.ok ? r.json() : null
               )
             )
-            .then((data) => {
-              if (data && data.tag_name) {
-                latestTag = data.tag_name;
+            .then((list) => {
+              if (!Array.isArray(list) || list.length === 0) return;
+              const latest = list[0];
+              if (latest && latest.tag_name) {
+                latestTag = latest.tag_name;
                 sessionStorage.setItem("sonora_latest_tag", latestTag);
-                updateLiveVersionLabels();
+                const latestApk = (latest.assets || []).find((a) => a.name && a.name.endsWith(".apk"));
+                if (latestApk && latestApk.size) {
+                  latestApkMb = (latestApk.size / (1024 * 1024)).toFixed(1);
+                  sessionStorage.setItem("sonora_latest_apk_mb", latestApkMb);
+                }
               }
+              const sum = list.reduce((acc, rel) => {
+                const relSum = (rel.assets || [])
+                  .filter((a) => a.name && a.name.endsWith(".apk"))
+                  .reduce((s, a) => s + (a.download_count || 0), 0);
+                return acc + relSum;
+              }, 0);
+              if (sum >= 0) {
+                totalDownloads = String(sum);
+                sessionStorage.setItem("sonora_total_downloads", totalDownloads);
+              }
+              updateLiveVersionLabels();
             })
             .catch(() => {});
         }

@@ -58,6 +58,20 @@ const t = translations.en;
             <span class="rounded-full bg-[var(--m3-surface-container)] border border-[var(--m3-outline)]/60 px-3.5 py-1 text-xs font-semibold text-[var(--m3-text-muted)]" data-i18n="hero.chip3">{t.hero.chip3}</span>
             <span class="rounded-full bg-[var(--m3-surface-container)] border border-[var(--m3-outline)]/60 px-3.5 py-1 text-xs font-semibold text-[var(--m3-text-muted)]" data-i18n="hero.chip4">{t.hero.chip4}</span>
           </div>
+
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1.5 text-xs font-medium text-[var(--m3-text-muted)]">
+            <span id="hero-total-downloads" class="hidden inline-flex items-center gap-1.5 font-semibold text-[var(--m3-text)]">
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--m3-primary)]"></span>
+              <span id="hero-total-downloads-text"></span>
+            </span>
+            <a
+              id="hero-prev-versions-link"
+              href="/download#previous-versions"
+              class="inline-flex items-center gap-1 text-[var(--m3-primary)] hover:underline underline-offset-4 font-semibold"
+            >
+              Looking for previous versions? →
+            </a>
+          </div>
         </div>
 
         <!-- Giant Expressive Flower + Dual Layered Phones -->
