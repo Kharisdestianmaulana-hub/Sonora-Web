@@ -111,6 +111,49 @@ const previous = t.download.versions.slice(1);
       </div>
     </section>
 
+    <!-- Support Sonora Card -->
+    <section
+      id="support"
+      class="mb-14 rounded-[2rem] border border-[var(--m3-outline)]/60 bg-[var(--m3-surface-container)] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-lg"
+    >
+      <div class="space-y-1.5 max-w-2xl">
+        <span class="inline-block rounded-full bg-[var(--m3-tertiary-container)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--m3-on-tertiary-container)]" data-dl-support="badge">
+          SUPPORT SONORA
+        </span>
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-[var(--m3-text)]" data-dl-support="title">
+          Enjoying Sonora? Help keep it free &amp; ad-free
+        </h2>
+        <p class="text-sm text-[var(--m3-text-muted)]" data-dl-support="desc">
+          Sonora has no ads or subscriptions. If it helps your daily listening, consider treating the developer.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <a
+          href="https://saweria.co/RiRay"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-l-full rounded-r-lg bg-[var(--m3-tertiary)] px-5 py-2.5 text-xs sm:text-sm font-bold text-[var(--m3-surface)] hover:opacity-90 transition-opacity"
+        >
+          Saweria (QRIS) ↗
+        </a>
+        <a
+          href="https://ko-fi.com/riray"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-lg bg-[var(--m3-primary)] px-5 py-2.5 text-xs sm:text-sm font-bold text-[var(--m3-on-primary)] hover:opacity-90 transition-opacity"
+        >
+          Ko-fi ↗
+        </a>
+        <a
+          href="/support"
+          class="rounded-r-full rounded-l-lg border border-[var(--m3-outline)] bg-[var(--m3-surface-high)] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[var(--m3-text)] hover:border-[var(--m3-primary)] hover:text-[var(--m3-primary)] transition-colors"
+          data-dl-support="more"
+        >
+          Details
+        </a>
+      </div>
+    </section>
+
     <!-- Previous Releases -->
     <section>
       <h2 class="font-display text-2xl font-bold mb-6" data-i18n="download.archiveTitle">
@@ -216,6 +259,22 @@ const previous = t.download.versions.slice(1);
       };
 
       const formatMB = (bytes) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+
+      const applySupportCopy = (lang) => {
+        const isId = lang === "id";
+        const map = {
+          badge: isId ? "DUKUNG SONORA" : "SUPPORT SONORA",
+          title: isId ? "Suka pakai Sonora? Bantu tetap gratis & bebas iklan" : "Enjoying Sonora? Help keep it free & ad-free",
+          desc: isId ? "Sonora tanpa iklan dan tanpa langganan. Dukunganmu membantu pengembangan & biaya domain." : "Sonora has no ads or subscriptions. If it helps your daily listening, consider treating the developer.",
+          more: isId ? "Detail" : "Details",
+        };
+        document.querySelectorAll("[data-dl-support]").forEach((el) => {
+          const k = el.getAttribute("data-dl-support");
+          if (k && map[k]) el.textContent = map[k];
+        });
+      };
+      applySupportCopy(localStorage.getItem("sonora_lang") || "en");
+      window.addEventListener("sonora:langchange", (e) => applySupportCopy(e?.detail?.lang || "en"));
 
       fetch("/api/releases")
         .then((res) => (res.ok ? res.json() : Promise.reject()))

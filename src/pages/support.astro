@@ -1,0 +1,247 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+
+const SAWERIA_URL = "https://saweria.co/RiRay";
+const KOFI_URL = "https://ko-fi.com/riray";
+---
+
+<Layout title="Support Sonora — Keep Music Free & Ad-Free">
+  <Navbar activePage="support" />
+
+  <main class="mx-auto max-w-6xl px-4 pt-12 pb-20 overflow-x-hidden space-y-12">
+    <!-- 1. Hero Card Tonal Expressive -->
+    <section
+      class="relative overflow-hidden rounded-[2.5rem] rounded-tr-xl bg-[var(--m3-primary-container)] text-[var(--m3-on-primary-container)] p-8 sm:p-12 shadow-2xl"
+    >
+      <svg
+        viewBox="0 0 200 200"
+        class="animate-slow-spin pointer-events-none absolute -right-16 -bottom-20 h-64 w-64 opacity-20"
+        style="fill: var(--m3-primary);"
+      >
+        <path d="M100,8 C115,8 122,22 135,27 C148,32 162,24 172,35 C182,46 174,60 179,73 C184,86 196,92 196,105 C196,118 184,124 179,137 C174,150 182,164 172,175 C162,186 148,178 135,183 C122,188 115,196 100,196 C85,196 78,188 65,183 C52,178 38,186 28,175 C18,164 26,150 21,137 C16,124 4,118 4,105 C4,92 16,86 21,73 C26,60 18,46 28,35 C38,24 52,32 65,27 C78,22 85,8 100,8 Z" />
+      </svg>
+
+      <div class="relative max-w-3xl space-y-4">
+        <span
+          class="inline-block rounded-full bg-[var(--m3-primary)] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[var(--m3-on-primary)]"
+          data-support-i18n="eyebrow"
+        >
+          SUPPORT SONORA
+        </span>
+        <h1
+          class="font-display text-3xl sm:text-5xl font-bold tracking-tight"
+          data-support-i18n="title"
+        >
+          Keep Sonora Free & Ad-Free
+        </h1>
+        <p
+          class="text-sm sm:text-base leading-relaxed opacity-90"
+          data-support-i18n="subtitle"
+        >
+          Sonora is built independently as a free, open-source Android music player with zero ads and zero subscriptions. If Sonora makes your daily listening better, your support directly helps keep development going.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Two Donation Platform Cards (Saweria & Ko-fi) -->
+    <section class="grid gap-4 md:grid-cols-2">
+      <!-- Saweria (Indonesia) -->
+      <div class="rounded-[2rem] border border-[var(--m3-outline)]/60 bg-[var(--m3-tertiary-container)] text-[var(--m3-on-tertiary-container)] p-7 sm:p-8 shadow-lg flex flex-col justify-between gap-6">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <span
+              class="rounded-full bg-black/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider"
+              data-support-i18n="saweriaBadge"
+            >
+              Indonesia • QRIS & E-Wallet
+            </span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold">Saweria</h2>
+          <p class="text-sm leading-relaxed opacity-90" data-support-i18n="saweriaDesc">
+            Best for supporters in Indonesia. Supports QRIS, GoPay, OVO, DANA, ShopeePay, and local bank transfers.
+          </p>
+        </div>
+
+        <a
+          href={SAWERIA_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center rounded-full bg-[var(--m3-tertiary)] px-6 py-3.5 text-sm font-bold text-[var(--m3-surface)] shadow-md hover:opacity-90 transition-opacity"
+          data-support-i18n="saweriaBtn"
+        >
+          Support via Saweria ↗
+        </a>
+      </div>
+
+      <!-- Ko-fi (Global) -->
+      <div class="rounded-[2rem] border border-[var(--m3-outline)]/60 bg-[var(--m3-surface-high)] text-[var(--m3-text)] p-7 sm:p-8 shadow-lg flex flex-col justify-between gap-6">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <span
+              class="rounded-full bg-[var(--m3-primary-container)] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[var(--m3-on-primary-container)]"
+              data-support-i18n="kofiBadge"
+            >
+              Global • PayPal & Card
+            </span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold">Ko-fi</h2>
+          <p class="text-sm leading-relaxed text-[var(--m3-text-muted)]" data-support-i18n="kofiDesc">
+            Best for international supporters. Supports PayPal, debit/credit cards, and Google Pay with 0% platform fee on tips.
+          </p>
+        </div>
+
+        <a
+          href={KOFI_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center rounded-full bg-[var(--m3-primary)] px-6 py-3.5 text-sm font-bold text-[var(--m3-on-primary)] shadow-md hover:opacity-90 transition-opacity"
+          data-support-i18n="kofiBtn"
+        >
+          Support via Ko-fi ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. Transparency: Where Your Support Goes -->
+    <section class="space-y-6">
+      <div>
+        <p
+          class="text-xs font-bold uppercase tracking-widest text-[var(--m3-primary)]"
+          data-support-i18n="transEyebrow"
+        >
+          TRANSPARENCY
+        </p>
+        <h2
+          class="mt-1.5 font-display text-2xl sm:text-3xl font-bold"
+          data-support-i18n="transTitle"
+        >
+          Where your support goes
+        </h2>
+      </div>
+
+      <div class="grid gap-2 md:grid-cols-3">
+        <div class="rounded-t-[2rem] rounded-b-lg md:rounded-l-[2rem] md:rounded-r-lg border border-[var(--m3-outline)]/60 bg-[var(--m3-surface-container)] p-6 space-y-3">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--m3-primary-container)] font-display text-sm font-bold text-[var(--m3-on-primary-container)]">
+            01
+          </span>
+          <h3 class="font-display text-lg font-bold" data-support-i18n="t1Title">Domain & Hosting</h3>
+          <p class="text-sm leading-relaxed text-[var(--m3-text-muted)]" data-support-i18n="t1Desc">
+            Keeping sonora.studiokharis.works, release metadata endpoints, and distribution online reliably.
+          </p>
+        </div>
+
+        <div class="rounded-lg border border-[var(--m3-outline)]/60 bg-[var(--m3-surface-container)] p-6 space-y-3">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--m3-tertiary-container)] font-display text-sm font-bold text-[var(--m3-on-tertiary-container)]">
+            02
+          </span>
+          <h3 class="font-display text-lg font-bold" data-support-i18n="t2Title">Device Testing & Fixes</h3>
+          <p class="text-sm leading-relaxed text-[var(--m3-text-muted)]" data-support-i18n="t2Desc">
+            Ensuring instant playback, synced lyrics, and offline downloads run smoothly across Android devices.
+          </p>
+        </div>
+
+        <div class="rounded-t-lg rounded-b-[2rem] md:rounded-r-[2rem] md:rounded-l-lg border border-[var(--m3-outline)]/60 bg-[var(--m3-surface-container)] p-6 space-y-3">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--m3-primary-container)] font-display text-sm font-bold text-[var(--m3-on-primary-container)]">
+            03
+          </span>
+          <h3 class="font-display text-lg font-bold" data-support-i18n="t3Title">Ongoing Features</h3>
+          <p class="text-sm leading-relaxed text-[var(--m3-text-muted)]" data-support-i18n="t3Desc">
+            Funding the time needed to ship new Material You features without ever adding ads or paywalls.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Wall of Supporters -->
+    <section class="rounded-[2rem] border border-[var(--m3-outline)]/60 bg-[var(--m3-surface-container)] p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div class="space-y-1.5 max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-[var(--m3-primary)]" data-support-i18n="wallBadge">
+          WALL OF SUPPORTERS
+        </span>
+        <h2 class="font-display text-xl sm:text-2xl font-bold" data-support-i18n="wallTitle">
+          Be the first supporter featured here
+        </h2>
+        <p class="text-sm text-[var(--m3-text-muted)]" data-support-i18n="wallDesc">
+          Leave your name or GitHub handle in your Saweria or Ko-fi message if you would like a shoutout on this page.
+        </p>
+      </div>
+      <a
+        href="/download"
+        class="shrink-0 self-start sm:self-center rounded-full border border-[var(--m3-outline)] bg-[var(--m3-surface-high)] px-5 py-2.5 text-xs sm:text-sm font-bold text-[var(--m3-text)] hover:border-[var(--m3-primary)] hover:text-[var(--m3-primary)] transition-colors"
+        data-support-i18n="wallBack"
+      >
+        Back to Downloads
+      </a>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script is:inline>
+    (() => {
+      const copy = {
+        en: {
+          eyebrow: "SUPPORT SONORA",
+          title: "Keep Sonora Free & Ad-Free",
+          subtitle: "Sonora is built independently as a free, open-source Android music player with zero ads and zero subscriptions. If Sonora makes your daily listening better, your support directly helps keep development going.",
+          saweriaBadge: "Indonesia • QRIS & E-Wallet",
+          saweriaDesc: "Best for supporters in Indonesia. Supports QRIS, GoPay, OVO, DANA, ShopeePay, and local bank transfers.",
+          saweriaBtn: "Support via Saweria ↗",
+          kofiBadge: "Global • PayPal & Card",
+          kofiDesc: "Best for international supporters. Supports PayPal, debit/credit cards, and Google Pay with 0% platform fee on tips.",
+          kofiBtn: "Support via Ko-fi ↗",
+          transEyebrow: "TRANSPARENCY",
+          transTitle: "Where your support goes",
+          t1Title: "Domain & Hosting",
+          t1Desc: "Keeping sonora.studiokharis.works, release metadata endpoints, and distribution online reliably.",
+          t2Title: "Device Testing & Fixes",
+          t2Desc: "Ensuring instant playback, synced lyrics, and offline downloads run smoothly across Android devices.",
+          t3Title: "Ongoing Features",
+          t3Desc: "Funding the time needed to ship new Material You features without ever adding ads or paywalls.",
+          wallBadge: "WALL OF SUPPORTERS",
+          wallTitle: "Be the first supporter featured here",
+          wallDesc: "Leave your name or GitHub handle in your Saweria or Ko-fi message if you would like a shoutout on this page.",
+          wallBack: "Back to Downloads",
+        },
+        id: {
+          eyebrow: "DUKUNG SONORA",
+          title: "Bantu Sonora Tetap Gratis & Bebas Iklan",
+          subtitle: "Sonora dikembangkan secara independen sebagai pemutar musik Android open-source tanpa iklan dan tanpa langganan. Jika Sonora membuat pengalaman mendengarkan musikmu lebih nyaman, dukunganmu sangat berarti untuk pengembangan berkelanjutan.",
+          saweriaBadge: "Indonesia • QRIS & E-Wallet",
+          saweriaDesc: "Cocok untuk pendukung dari Indonesia. Mendukung QRIS, GoPay, OVO, DANA, ShopeePay, dan transfer bank lokal.",
+          saweriaBtn: "Traktir via Saweria ↗",
+          kofiBadge: "Global • PayPal & Kartu",
+          kofiDesc: "Cocok untuk pendukung internasional. Mendukung PayPal, kartu debit/kredit, dan Google Pay dengan 0% biaya platform untuk donasi.",
+          kofiBtn: "Dukung via Ko-fi ↗",
+          transEyebrow: "TRANSPARANSI",
+          transTitle: "Dukunganmu digunakan untuk apa?",
+          t1Title: "Domain & Infrastruktur",
+          t1Desc: "Menjaga sonora.studiokharis.works, endpoint rilis, dan distribusi APK tetap aktif dengan lancar.",
+          t2Title: "Pengujian & Perbaikan",
+          t2Desc: "Memastikan pemutaran instan, lirik sinkron, dan unduhan luring berjalan stabil di berbagai perangkat Android.",
+          t3Title: "Pengembangan Fitur Baru",
+          t3Desc: "Mendukung waktu riset untuk merilis fitur Material You baru tanpa pernah memasukkan iklan atau paywall.",
+          wallBadge: "DAFTAR PENDUKUNG",
+          wallTitle: "Jadilah pendukung pertama di sini",
+          wallDesc: "Cantumkan nama atau username GitHub kamu di pesan Saweria/Ko-fi jika ingin ditampilkan di halaman ini.",
+          wallBack: "Kembali ke Unduhan",
+        },
+      };
+
+      const applySupportLang = (lang) => {
+        const dict = copy[lang === "id" ? "id" : "en"];
+        document.querySelectorAll("[data-support-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-support-i18n");
+          if (k && dict[k]) el.textContent = dict[k];
+        });
+      };
+
+      applySupportLang(localStorage.getItem("sonora_lang") || "en");
+      window.addEventListener("sonora:langchange", (e) => {
+        applySupportLang(e?.detail?.lang || "en");
+      });
+    })();
+  </script>
+</Layout>
